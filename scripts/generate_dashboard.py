@@ -1,0 +1,632 @@
+
+import json
+import base64
+import io
+import textwrap
+from pathlib import Path
+from html import escape
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = ROOT / "config"
+ASSETS = ROOT / "assets"
+
+
+def load_config(filename):
+    with (CONFIG / filename).open(
+        encoding="utf-8"
+    ) as file:
+        return json.load(file)
+
+
+profile = load_config("profile.json")
+theme = load_config("theme.json")
+technologies = load_config("technologies.json")
+about = load_config("about-me.json")
+projects = load_config("projects.json")
+graphics = load_config("graphics.json")
+metrics = load_config("metrics.json")
+
+C = theme["colors"]
+T = theme["typography"]
+L = theme["layout"]
+
+WIDTH = theme["canvas"]["width"]
+HEIGHT = theme["canvas"]["height"]
+
+svg = []
+
+
+def add(value):
+    svg.append(value)
+
+
+def rect(x, y, w, h, fill, stroke="none", radius=8):
+    add(
+        f'<rect x="{x}" y="{y}" width="{w}" '
+        f'height="{h}" rx="{radius}" '
+        f'fill="{fill}" stroke="{stroke}"/>'
+    )
+
+
+def text(x, y, value, size=14, color=None,
+         bold=False, anchor="start", terminal=False):
+
+    color = color or C["text_primary"]
+
+    font = (
+        T["terminal_font"] if terminal
+        else T["primary_font"]
+    )
+
+    weight = 700 if bold else 400
+
+    add(
+        f'<text x="{x}" y="{y}" '
+        f'font-family="{escape(font)}" '
+        f'font-size="{size}" '
+        f'font-weight="{weight}" '
+        f'text-anchor="{anchor}" '
+        f'fill="{color}">'
+        f'{escape(str(value))}</text>'
+    )
+
+
+def circle(x, y, radius, color):
+    add(
+        f'<circle cx="{x}" cy="{y}" '
+        f'r="{radius}" fill="{color}"/>'
+    )
+
+
+def line(x1, y1, x2, y2, color):
+    add(
+        f'<line x1="{x1}" y1="{y1}" '
+        f'x2="{x2}" y2="{y2}" '
+        f'stroke="{color}"/>'
+    )
+
+
+def wrapped_text(x, y, value, width,
+                 size=14, line_height=19,
+                 max_lines=4, color=None,
+                 bold=False):
+
+    characters = max(1, int(width / (size * 0.56)))
+
+    lines = textwrap.wrap(
+        str(value),
+        width=characters
+    )
+
+    if len(lines) > max_lines:
+        lines = lines[:max_lines]
+        lines[-1] = lines[-1][:-1] + "…"
+
+    for index, value in enumerate(lines):
+        text(
+            x, y + index * line_height,
+            value, size, color, bold
+        )
+
+    return y + len(lines) * line_height
+
+
+def panel(name, title=None):
+    p = L[name]
+
+    rect(
+        p["x"], p["y"],
+        p["width"], p["height"],
+        C["panel_background"],
+        C["border_subtle"],
+        10
+    )
+
+    if title:
+        text(
+            p["x"] + 15,
+            p["y"] + 27,
+            title,
+            T["section_heading_size"],
+            C["heading"],
+            True
+        )
+
+    return p
+
+
+def render_artwork():
+    cfg = graphics["header_artwork"]
+
+    if not cfg["enabled"]:
+        return
+
+    source = ROOT / cfg["source"]
+
+    with Image.open(source) as image:
+        image = image.convert("RGBA")
+
+        w, h = image.size
+        crop = cfg["crop"]
+
+        image = image.crop((
+            round(w * crop["left"]),
+            round(h * crop["top"]),
+            round(w * crop["right"]),
+            round(h * crop["bottom"])
+        ))
+
+        buffer = io.BytesIO()
+        image.save(buffer, format="PNG")
+
+    encoded = base64.b64encode(
+        buffer.getvalue()
+    ).decode("ascii")
+
+    p = cfg["placement"]
+
+    add(
+        f'<image x="{p["x"]}" y="{p["y"]}" '
+        f'width="{p["width"]}" '
+        f'height="{p["height"]}" '
+        f'preserveAspectRatio="xMidYMid meet" '
+        f'href="data:image/png;base64,{encoded}"/>'
+    )
+
+
+def render_header():
+    p = panel("header")
+
+    x = p["x"] + 18
+    y = p["y"]
+
+    render_artwork()
+
+    terminal = graphics["terminal"]
+
+    for index, color in enumerate(
+        terminal["dot_colors"]
+    ):
+        circle(
+            x + index * terminal["dot_spacing"],
+            y + 18,
+            terminal["dot_radius"],
+            color
+        )
+
+    text(
+        x + 50, y + 23,
+        profile["terminal_title"],
+        T["terminal_title_size"],
+        C["heading"],
+        terminal=True
+    )
+
+    line(
+        x, y + 35,
+        p["x"] + 700, y + 35,
+        C["border_subtle"]
+    )
+
+    text(
+        x, y + 82,
+        profile["terminal_symbol"],
+        terminal["symbol_font_size"],
+        C["primary"],
+        True,
+        terminal=True
+    )
+
+    text(
+        x + 60, y + 82,
+        profile["name"],
+        T["name_size"],
+        C["text_primary"],
+        True,
+        terminal=True
+    )
+
+    text(
+        x, y + 114,
+        " | ".join(profile["roles"]),
+        T["role_size"],
+        C["heading"]
+    )
+
+    text(
+        x, y + 145,
+        profile["tagline"] + "_",
+        T["tagline_size"],
+        C["typing_text"],
+        True,
+        terminal=True
+    )
+
+    render_technologies()
+
+
+def render_technologies():
+    cfg = technologies["display"]
+
+    items = [
+        item for item in technologies["technologies"]
+        if item["enabled"]
+    ]
+
+    if not items or not cfg["enabled"]:
+        return
+
+    p = L["header"]
+
+    gap = cfg["badge_gap"]
+    available = p["width"] - 24
+
+    width = (
+        available - gap * (len(items) - 1)
+    ) / len(items)
+
+    y = p["y"] + p["height"] - 54
+
+    for index, item in enumerate(items):
+        x = p["x"] + 12 + index * (width + gap)
+
+        rect(
+            x, y, width,
+            cfg["badge_height"],
+            C["card_background"],
+            C["border_subtle"],
+            cfg["badge_radius"]
+        )
+
+        circle(
+            x + 12, y + 21,
+            3.5, item["color"]
+        )
+
+        text(
+            x + width / 2 + 5,
+            y + 26,
+            item["name"],
+            cfg["font_size"],
+            C["text_primary"],
+            True,
+            "middle"
+        )
+
+
+def render_about():
+    p = panel(
+        "about_me",
+        about["about_me"]["title"]
+    )
+
+    x = p["x"] + 15
+    y = p["y"]
+
+    wrapped_text(
+        x, y + 51,
+        about["about_me"]["description"],
+        p["width"] - 30,
+        T["body_size"],
+        18,
+        5,
+        C["text_secondary"]
+    )
+
+    line(
+        x, y + 137,
+        p["x"] + p["width"] - 15,
+        y + 137,
+        C["border_subtle"]
+    )
+
+    text(
+        x, y + 160,
+        about["focus_areas"]["title"],
+        T["section_heading_size"],
+        C["heading"],
+        True
+    )
+
+    for index, item in enumerate(
+        about["focus_areas"]["items"][:5]
+    ):
+        item_y = y + 181 + index * 20
+
+        circle(
+            x + 5, item_y - 4,
+            5, C["primary"]
+        )
+
+        text(
+            x + 17, item_y,
+            item,
+            T["focus_area_size"]
+        )
+
+
+def render_projects():
+    p = panel(
+        "featured_projects",
+        projects["section"]["title"]
+    )
+
+    items = [
+        item for item in projects["projects"]
+        if item["enabled"]
+    ][:3]
+
+    if not items:
+        return
+
+    gap = 10
+    width = (
+        p["width"] - 26
+        - gap * (len(items) - 1)
+    ) / len(items)
+
+    for index, item in enumerate(items):
+        x = p["x"] + 13 + index * (width + gap)
+        y = p["y"] + 40
+
+        rect(
+            x, y, width, 226,
+            C["card_background"],
+            C["border_subtle"],
+            8
+        )
+
+        rect(
+            x + 12, y + 12,
+            30, 30,
+            C["technology_badge"],
+            item["icon_color"],
+            6
+        )
+
+        text(
+            x + 27, y + 32,
+            str(index + 1).zfill(2),
+            13, item["icon_color"],
+            True, "middle"
+        )
+
+        title = item["title"]
+
+        if item.get("subtitle"):
+            title += " – " + item["subtitle"]
+
+        wrapped_text(
+            x + 12, y + 61,
+            title, width - 24,
+            T["project_title_size"],
+            17, 3,
+            C["text_primary"], True
+        )
+
+        wrapped_text(
+            x + 12, y + 117,
+            item["description"],
+            width - 24,
+            T["project_description_size"],
+            16, 3,
+            C["text_secondary"]
+        )
+
+        wrapped_text(
+            x + 12, y + 170,
+            " · ".join(item["technologies"]),
+            width - 24,
+            T["project_badge_size"],
+            14, 3,
+            C["heading"]
+        )
+
+        status = item["status"]
+
+        status_color = projects[
+            "status_colors"
+        ].get(status, C["text_muted"])
+
+        circle(
+            x + 16, y + 210,
+            4, status_color
+        )
+
+        text(
+            x + 27, y + 214,
+            status,
+            T["project_status_size"],
+            status_color
+        )
+
+
+def render_statistics():
+    p = panel(
+        "github_stats",
+        metrics["statistics"]["title"]
+    )
+
+    for index, label in enumerate([
+        "Repositories", "Commits",
+        "Stars", "Forks"
+    ]):
+        x = p["x"] + 16 + (index % 2) * 105
+        y = p["y"] + 55 + (index // 2) * 51
+
+        text(
+            x, y, label,
+            T["stat_label_size"],
+            C["text_muted"]
+        )
+
+        text(
+            x, y + 25, "N/A",
+            T["stat_number_size"],
+            C["text_primary"], True
+        )
+
+    cx = p["x"] + 320
+    cy = p["y"] + 92
+
+    add(
+        f'<circle cx="{cx}" cy="{cy}" '
+        f'r="34" fill="none" '
+        f'stroke="{C["border_subtle"]}" '
+        f'stroke-width="13"/>'
+    )
+
+    text(
+        cx, cy + 56,
+        "Languages",
+        12, C["text_muted"],
+        anchor="middle"
+    )
+
+
+def render_contributions():
+    p = panel(
+        "contribution_activity",
+        metrics["contributions"]["title"]
+    )
+
+    text(
+        p["x"] + 15,
+        p["y"] + 47,
+        "Last 12 months",
+        11, C["text_muted"]
+    )
+
+    for week in range(53):
+        for day in range(7):
+            rect(
+                p["x"] + 15 + week * 6.9,
+                p["y"] + 58 + day * 8,
+                5.5, 6.5,
+                metrics["contributions"]["colors"]["none"],
+                radius=1
+            )
+
+    text(
+        p["x"] + 15,
+        p["y"] + 135,
+        "Contribution data pending",
+        12, C["text_muted"]
+    )
+
+    text(
+        p["x"] + p["width"] / 2,
+        p["y"] + 158,
+        metrics["contributions"]["footer_text"],
+        13, C["heading"],
+        True, "middle"
+    )
+
+
+def render_connect():
+    p = panel("connect", "Let's Connect")
+
+    for index, (name, url) in enumerate(
+        profile["social_links"].items()
+    ):
+        if not url:
+            continue
+
+        text(
+            p["x"] + 17,
+            p["y"] + 62 + index * 27,
+            name.capitalize(),
+            T["contact_size"] + 2,
+            C["heading"],
+            True
+        )
+
+    text(
+        p["x"] + 17,
+        p["y"] + 137,
+        profile["location"],
+        12, C["text_muted"]
+    )
+
+
+def render_footer():
+    p = L["footer"]
+    cfg = graphics["footer_wave"]
+
+    if not cfg["enabled"]:
+        return
+
+    rect(
+        p["x"], p["y"],
+        p["width"], p["height"],
+        C["background"]
+    )
+
+    for index in range(cfg["wave_count"]):
+        y = p["y"] + 20 + index * 1.2
+
+        color = cfg["colors"][
+            index % len(cfg["colors"])
+        ]
+
+        add(
+            f'<path d="M8 {y} '
+            f'Q150 {y-24} 300 {y} '
+            f'T600 {y} T900 {y} T1192 {y}" '
+            f'fill="none" stroke="{color}" '
+            f'stroke-width="{cfg["stroke_width"]}" '
+            f'opacity="{cfg["opacity"]}"/>'
+        )
+
+    rect(
+        380, p["y"] + 10,
+        440, 26,
+        C["background"]
+    )
+
+    text(
+        WIDTH / 2,
+        p["y"] + 28,
+        profile["footer"]["text"],
+        T["footer_size"],
+        C["heading"],
+        True, "middle"
+    )
+
+
+def main():
+    add(
+        f'<svg xmlns="http://www.w3.org/2000/svg" '
+        f'width="{WIDTH}" height="{HEIGHT}" '
+        f'viewBox="0 0 {WIDTH} {HEIGHT}">'
+    )
+
+    rect(
+        0, 0, WIDTH, HEIGHT,
+        C["background"],
+        radius=12
+    )
+
+    render_header()
+    render_about()
+    render_projects()
+    render_statistics()
+    render_contributions()
+    render_connect()
+    render_footer()
+
+    add("</svg>")
+
+    output = ASSETS / "dashboard-preview.svg"
+
+    output.write_text(
+        "\n".join(svg),
+        encoding="utf-8"
+    )
+
+    print(f"Dashboard generated: {output}")
+
+
+if __name__ == "__main__":
+    main()

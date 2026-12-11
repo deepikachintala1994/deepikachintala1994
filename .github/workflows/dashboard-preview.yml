@@ -1,0 +1,100 @@
+
+name: Generate Dashboard Preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dashboard-preview
+  cancel-in-progress: false
+
+jobs:
+  generate-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install Pillow
+
+      - name: Validate JSON configuration
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          required = [
+              "profile.json",
+              "theme.json",
+              "technologies.json",
+              "about-me.json",
+              "projects.json",
+              "graphics.json",
+              "metrics.json"
+          ]
+
+          for name in required:
+              path = Path("config") / name
+              with path.open(encoding="utf-8") as file:
+                  json.load(file)
+              print(f"Validated: {path}")
+          PY
+
+      - name: Validate Python syntax
+        run: |
+          python -m py_compile scripts/generate_dashboard.py
+
+      - name: Generate dashboard preview
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: |
+          python scripts/generate_dashboard.py
+
+      - name: Validate generated SVG
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          path = Path("assets/dashboard-preview.svg")
+
+          if not path.exists():
+              raise FileNotFoundError(path)
+
+          root = ET.parse(path).getroot()
+
+          assert root.tag == "{http://www.w3.org/2000/svg}svg"
+
+          print("SVG validation successful")
+          print("Width:", root.get("width"))
+          print("Height:", root.get("height"))
+          print("File size:", path.stat().st_size)
+          PY
+
+      - name: Commit dashboard preview
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add assets/dashboard-preview.svg
+
+          if git diff --cached --quiet; then
+            echo "No dashboard changes detected."
+          else
+            git commit -m "Generate compact dashboard preview"
+            git push
+          fi

@@ -1,0 +1,110 @@
+
+{
+  "section": {
+    "enabled": true,
+    "title": "Featured Projects",
+    "icon": "folder",
+    "columns": 3,
+    "rows": 1,
+    "max_visible_projects": 3,
+    "show_view_all": true,
+    "view_all_url": "https://github.com/deepikachintala1994?tab=repositories"
+  },
+  "projects": [
+    {
+      "id": "ecommerce-recommendation",
+      "enabled": true,
+      "title": "E-commerce Recommendation System",
+      "category": "Retail & E-commerce",
+      "description": "Personalized product recommendations using Machine Learning.",
+      "icon": "shopping-cart",
+      "icon_color": "#00BFFF",
+      "technologies": [
+        "Python",
+        "Scikit-learn",
+        "PySpark",
+        "Apache Kafka"
+      ],
+      "status": "Planned",
+      "repository": "",
+      "repository_url": "",
+      "auto_metrics": true
+    },
+    {
+      "id": "healthcare-disease-prediction",
+      "enabled": true,
+      "title": "Healthcare Chronic Disease Prediction",
+      "category": "Healthcare",
+      "description": "Predicting chronic disease risk using clinical data.",
+      "icon": "heart-pulse",
+      "icon_color": "#D946EF",
+      "technologies": [
+        "Python",
+        "XGBoost",
+        "Logistic Regression",
+        "Apache Kafka",
+        "Airflow DAGs"
+      ],
+      "status": "Planned",
+      "repository": "",
+      "repository_url": "",
+      "auto_metrics": true
+    },
+    {
+      "id": "ev-autonomous-driving",
+      "enabled": true,
+      "title": "EV Autonomous Driving",
+      "subtitle": "Computer Vision",
+      "category": "Electric Vehicles",
+      "description": "Vehicle perception and object detection using deep learning.",
+      "icon": "car-front",
+      "icon_color": "#38BDF8",
+      "technologies": [
+        "Python",
+        "TensorFlow",
+        "MLflow",
+        "FastAPI",
+        "Grafana"
+      ],
+      "status": "Planned",
+      "repository": "",
+      "repository_url": "",
+      "auto_metrics": true
+    }
+  ],
+  "status_colors": {
+    "Planned": "#FBBF24",
+    "In Development": "#38BDF8",
+    "Testing": "#C084FC",
+    "Completed": "#22C55E",
+    "Deployed": "#10B981",
+    "On Hold": "#94A3B8"
+  },
+  "display": {
+    "card_padding": 12,
+    "card_gap": 10,
+    "card_radius": 10,
+    "icon_size": 30,
+    "title_font_size": 15,
+    "description_font_size": 13,
+    "description_line_height": 17,
+    "technology_font_size": 11,
+    "technology_badge_height": 20,
+    "technology_badge_gap": 5,
+    "technology_badge_radius": 10,
+    "status_font_size": 11,
+    "metrics_font_size": 11,
+    "show_category": false,
+    "show_description": true,
+    "show_technologies": true,
+    "show_status": true,
+    "show_repository_metrics": true,
+    "show_stars": true,
+    "show_forks": true,
+    "show_commits": true,
+    "show_last_updated": true,
+    "hide_metrics_if_unlinked": true,
+    "max_title_lines": 3,
+    "max_description_lines": 3
+  }
+}

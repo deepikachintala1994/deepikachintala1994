@@ -1,0 +1,122 @@
+
+{
+  "github": {
+    "username": "deepikachintala1994",
+    "rest_api": "https://api.github.com",
+    "graphql_api": "https://api.github.com/graphql",
+    "token_environment_variable": "GITHUB_TOKEN",
+    "public_repositories_only": true,
+    "include_forks": false,
+    "include_archived": true,
+    "exclude_repositories": [
+      "deepikachintala1994"
+    ],
+    "request_timeout_seconds": 30,
+    "max_retries": 3
+  },
+  "statistics": {
+    "enabled": true,
+    "title": "GitHub Stats",
+    "show_repositories": true,
+    "show_commits": true,
+    "commit_period_days": 365,
+    "show_stars": true,
+    "show_forks": true,
+    "show_followers": false,
+    "show_pull_requests": false,
+    "show_issues": false,
+    "show_profile_views": false,
+    "show_fake_values": false
+  },
+  "languages": {
+    "enabled": true,
+    "title": "Most Used Languages",
+    "chart_type": "donut",
+    "max_languages": 4,
+    "show_percentages": true,
+    "decimal_places": 1,
+    "group_remaining_as_others": true,
+    "others_label": "Others",
+    "calculation_method": "repository_language_bytes",
+    "excluded_languages": [],
+    "colors": {
+      "Python": "#3776AB",
+      "SQL": "#00A8E8",
+      "Jupyter Notebook": "#F37626",
+      "JavaScript": "#F7DF1E",
+      "HTML": "#E34F26",
+      "CSS": "#563D7C",
+      "Shell": "#89E051",
+      "Java": "#B07219",
+      "Scala": "#DC322F",
+      "Hack": "#878787",
+      "PHP": "#777BB4",
+      "Others": "#A1A1AA"
+    },
+    "fallback_colors": [
+      "#8B5CF6",
+      "#38BDF8",
+      "#D946EF",
+      "#22C55E"
+    ]
+  },
+  "contributions": {
+    "enabled": true,
+    "title": "Contribution Activity",
+    "source": "github_graphql",
+    "period_days": 365,
+    "weeks": 53,
+    "days_per_week": 7,
+    "show_total_contributions": true,
+    "show_month_labels": true,
+    "show_day_labels": false,
+    "show_legend": true,
+    "show_streak": false,
+    "footer_text": "Keep Coding",
+    "cell_size": 5.5,
+    "cell_gap": 1.2,
+    "cell_radius": 1,
+    "colors": {
+      "none": "#211333",
+      "low": "#4C1D95",
+      "medium": "#7C3AED",
+      "high": "#A855F7",
+      "very_high": "#D946EF"
+    }
+  },
+  "project_metrics": {
+    "enabled": true,
+    "show_stars": true,
+    "show_forks": true,
+    "show_commits": true,
+    "show_last_updated": true,
+    "show_open_issues": false,
+    "hide_if_repository_unlinked": true,
+    "hide_if_unavailable": true,
+    "auto_change_project_status": false
+  },
+  "refresh": {
+    "enabled": true,
+    "interval_hours": 6,
+    "cron": "17 */6 * * *",
+    "refresh_on_config_change": true,
+    "allow_manual_refresh": true,
+    "update_only_when_changed": true
+  },
+  "error_handling": {
+    "preserve_last_successful_dashboard": true,
+    "display_unavailable_as": "N/A",
+    "never_replace_missing_data_with_zero": true,
+    "log_api_errors": true
+  },
+  "display": {
+    "stat_number_size": 25,
+    "stat_label_size": 12,
+    "language_font_size": 12,
+    "donut_outer_radius": 34,
+    "donut_inner_radius": 23,
+    "contribution_font_size": 11,
+    "panel_padding": 12,
+    "show_last_refresh": false
+  }
+}

@@ -1,0 +1,84 @@
+
+{
+  "header_artwork": {
+    "enabled": true,
+    "source": "assets/profile-banner.png",
+    "output": "assets/neural-graphics.png",
+    "crop": {
+      "mode": "relative",
+      "left": 0.635,
+      "top": 0.035,
+      "right": 0.980,
+      "bottom": 0.585
+    },
+    "placement": {
+      "x": 724,
+      "y": 22,
+      "width": 452,
+      "height": 150,
+      "preserve_aspect_ratio": true,
+      "fit": "contain"
+    },
+    "effects": {
+      "opacity": 1.0,
+      "edge_fade": true,
+      "edge_fade_pixels": 18,
+      "background_color": "#090713",
+      "additional_glow": false
+    }
+  },
+  "terminal": {
+    "enabled": true,
+    "show_window_dots": true,
+    "dot_radius": 4,
+    "dot_spacing": 14,
+    "dot_colors": [
+      "#FF5F57",
+      "#FEBC2E",
+      "#28C840"
+    ],
+    "symbol": ">_",
+    "symbol_color": "#C084FC",
+    "symbol_font_size": 30,
+    "show_separator": true,
+    "separator_color": "#4C1D95"
+  },
+  "footer_wave": {
+    "enabled": true,
+    "output": "assets/footer-wave.svg",
+    "width": 1184,
+    "height": 46,
+    "wave_count": 12,
+    "colors": [
+      "#7C3AED",
+      "#9333EA",
+      "#A855F7",
+      "#D946EF",
+      "#2563EB"
+    ],
+    "stroke_width": 0.65,
+    "opacity": 0.65,
+    "amplitude": 12,
+    "animated": true,
+    "animation_duration_seconds": 10,
+    "respect_reduced_motion": true
+  },
+  "section_icons": {
+    "about_me": "user-round",
+    "focus_areas": "zap",
+    "featured_projects": "folder",
+    "github_stats": "chart-no-axes-column",
+    "contribution_activity": "flame",
+    "connect": "handshake",
+    "default_color": "#C084FC",
+    "default_size": 20
+  },
+  "rendering": {
+    "embed_images": true,
+    "embed_icons": true,
+    "external_image_dependencies": false,
+    "preserve_image_quality": true,
+    "prevent_text_overlap": true,
+    "clip_to_panel": true
+  }
+}

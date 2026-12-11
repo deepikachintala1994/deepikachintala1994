@@ -1,0 +1,107 @@
+
+{
+  "canvas": {
+    "width": 1200,
+    "height": 780,
+    "padding": 8,
+    "section_gap": 10,
+    "corner_radius": 12
+  },
+  "colors": {
+    "background": "#05030A",
+    "panel_background": "#090713",
+    "card_background": "#0E0B1B",
+    "primary": "#A855F7",
+    "secondary": "#D946EF",
+    "electric_blue": "#00BFFF",
+    "border": "#9333EA",
+    "border_subtle": "#4C1D95",
+    "text_primary": "#F5F3FF",
+    "text_secondary": "#D1D5DB",
+    "text_muted": "#A1A1AA",
+    "heading": "#D8B4FE",
+    "typing_text": "#900020",
+    "success": "#22C55E",
+    "planned": "#FBBF24",
+    "technology_badge": "#131B3D"
+  },
+  "typography": {
+    "primary_font": "Arial, Helvetica, sans-serif",
+    "terminal_font": "Consolas, Courier New, monospace",
+    "name_size": 36,
+    "role_size": 18,
+    "terminal_title_size": 14,
+    "tagline_size": 14,
+    "technology_size": 13,
+    "section_heading_size": 19,
+    "body_size": 14,
+    "focus_area_size": 13,
+    "project_title_size": 15,
+    "project_description_size": 13,
+    "project_badge_size": 11,
+    "project_status_size": 11,
+    "stat_number_size": 25,
+    "stat_label_size": 12,
+    "language_label_size": 12,
+    "contact_size": 12,
+    "footer_size": 14
+  },
+  "layout": {
+    "header": {
+      "x": 8,
+      "y": 8,
+      "width": 1184,
+      "height": 232
+    },
+    "about_me": {
+      "x": 8,
+      "y": 250,
+      "width": 330,
+      "height": 280
+    },
+    "featured_projects": {
+      "x": 348,
+      "y": 250,
+      "width": 844,
+      "height": 280,
+      "columns": 3,
+      "rows": 1,
+      "card_gap": 10
+    },
+    "github_stats": {
+      "x": 8,
+      "y": 540,
+      "width": 420,
+      "height": 176
+    },
+    "contribution_activity": {
+      "x": 438,
+      "y": 540,
+      "width": 400,
+      "height": 176
+    },
+    "connect": {
+      "x": 848,
+      "y": 540,
+      "width": 344,
+      "height": 176
+    },
+    "footer": {
+      "x": 8,
+      "y": 726,
+      "width": 1184,
+      "height": 46
+    }
+  },
+  "effects": {
+    "border_width": 1.2,
+    "card_border_width": 0.8,
+    "neon_glow": true,
+    "glow_opacity": 0.25,
+    "glow_radius": 3,
+    "neural_network_animation": true,
+    "typing_animation": true,
+    "footer_wave_animation": true,
+    "animation_speed_seconds": 8
+  }
+}

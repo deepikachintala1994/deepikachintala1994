@@ -1,0 +1,38 @@
+
+{
+  "about_me": {
+    "enabled": true,
+    "title": "About Me",
+    "icon": "user-round",
+    "description": "Passionate about building scalable machine learning solutions, predictive models, end-to-end ML pipelines and cloud-based model deployments."
+  },
+  "focus_areas": {
+    "enabled": true,
+    "title": "Key Focus Areas",
+    "icon": "zap",
+    "item_icon": "check-circle",
+    "items": [
+      "Machine Learning & Deep Learning",
+      "Data Science & Predictive Analytics",
+      "MLOps & Model Deployment",
+      "Python & SQL",
+      "AWS Cloud & ML Pipelines"
+    ]
+  },
+  "display": {
+    "heading_icon_size": 22,
+    "heading_font_size": 19,
+    "description_font_size": 14,
+    "description_line_height": 19,
+    "focus_font_size": 13,
+    "focus_icon_size": 15,
+    "focus_item_spacing": 21,
+    "panel_padding": 14,
+    "show_divider": true,
+    "divider_color": "#7135AA",
+    "icon_color": "#A855F7",
+    "heading_color": "#D8B4FE",
+    "text_color": "#F5F3FF",
+    "max_description_lines": 4
+  }
+}

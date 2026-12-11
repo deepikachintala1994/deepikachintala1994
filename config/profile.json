@@ -1,0 +1,35 @@
+{
+  "name": "Deepika Chintala",
+  "github_username": "deepikachintala1994",
+  "terminal_title": "deepika@github:~",
+  "terminal_symbol": ">_",
+  "roles": [
+    "Machine Learning Engineer",
+    "Data Scientist",
+    "MLOps Engineer"
+  ],
+  "tagline": "Building scalable ML solutions and data-driven products",
+  "location": "United States",
+  "social_links": {
+    "linkedin": "https://www.linkedin.com/in/deepikachintala/",
+    "github": "https://github.com/deepikachintala1994",
+    "email": ""
+  },
+  "footer": {
+    "text": "Machine Learning • Data Science • MLOps",
+    "signature": "Build. Learn. Grow."
+  },
+  "display": {
+    "show_terminal": true,
+    "show_neural_network": true,
+    "show_laptop_graphic": true,
+    "show_technologies": true,
+    "show_about_me": true,
+    "show_focus_areas": true,
+    "show_featured_projects": true,
+    "show_github_stats": true,
+    "show_contribution_activity": true,
+    "show_social_links": true,
+    "show_footer": true
+  }
+}

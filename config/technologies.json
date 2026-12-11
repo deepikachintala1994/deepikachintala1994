@@ -1,0 +1,67 @@
+
+{
+  "display": {
+    "enabled": true,
+    "layout": "horizontal",
+    "columns": 8,
+    "rows": 1,
+    "badge_height": 42,
+    "badge_gap": 10,
+    "badge_radius": 8,
+    "icon_size": 24,
+    "font_size": 13,
+    "font_weight": 600,
+    "use_brand_colors": true,
+    "show_labels": true
+  },
+  "technologies": [
+    {
+      "name": "Python",
+      "icon": "python",
+      "color": "#3776AB",
+      "enabled": true
+    },
+    {
+      "name": "SQL",
+      "icon": "database",
+      "color": "#00A8E8",
+      "enabled": true
+    },
+    {
+      "name": "Scikit-learn",
+      "icon": "scikitlearn",
+      "color": "#F7931E",
+      "enabled": true
+    },
+    {
+      "name": "TensorFlow",
+      "icon": "tensorflow",
+      "color": "#FF6F00",
+      "enabled": true
+    },
+    {
+      "name": "Tableau",
+      "icon": "tableau",
+      "color": "#E97627",
+      "enabled": true
+    },
+    {
+      "name": "AWS",
+      "icon": "aws",
+      "color": "#FF9900",
+      "enabled": true
+    },
+    {
+      "name": "PySpark",
+      "icon": "apachespark",
+      "color": "#E25A1C",
+      "enabled": true
+    },
+    {
+      "name": "Apache Kafka",
+      "icon": "apachekafka",
+      "color": "#FFFFFF",
+      "enabled": true
+    }
+  ]
+}

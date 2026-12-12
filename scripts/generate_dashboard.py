@@ -1,4 +1,3 @@
-
 import json
 import base64
 import io
@@ -26,6 +25,7 @@ about = load_config("about-me.json")
 projects = load_config("projects.json")
 graphics = load_config("graphics.json")
 metrics = load_config("metrics.json")
+metrics_data = load_config("metrics-data.json")
 
 C = theme["colors"]
 T = theme["typography"]
@@ -466,85 +466,71 @@ def render_projects():
 
 
 def render_statistics():
-    p = panel(
-        "github_stats",
-        metrics["statistics"]["title"]
-    )
-
-    for index, label in enumerate([
-        "Repositories", "Commits",
-        "Stars", "Forks"
+    p = panel("github_stats", metrics["statistics"]["title"])
+    stats = metrics_data["stats"]
+    for index, (label, key) in enumerate([
+        ("Repositories", "repositories"), ("Commits", "commits"),
+        ("Stars", "stars"), ("Forks", "forks")
     ]):
         x = p["x"] + 16 + (index % 2) * 105
         y = p["y"] + 55 + (index // 2) * 51
+        text(x, y, label, T["stat_label_size"], C["text_muted"])
+        text(x, y + 25, stats.get(key, "N/A"),
+             T["stat_number_size"], C["text_primary"], True)
 
-        text(
-            x, y, label,
-            T["stat_label_size"],
-            C["text_muted"]
-        )
-
-        text(
-            x, y + 25, "N/A",
-            T["stat_number_size"],
-            C["text_primary"], True
-        )
-
-    cx = p["x"] + 320
-    cy = p["y"] + 92
-
-    add(
-        f'<circle cx="{cx}" cy="{cy}" '
-        f'r="34" fill="none" '
-        f'stroke="{C["border_subtle"]}" '
-        f'stroke-width="13"/>'
-    )
-
-    text(
-        cx, cy + 56,
-        "Languages",
-        12, C["text_muted"],
-        anchor="middle"
-    )
+    languages = metrics_data["languages"]
+    cx = p["x"] + p["width"] - 53
+    cy = p["y"] + 72
+    radius = 25
+    circumference = 2 * 3.141592653589793 * radius
+    total = sum(max(0, item["bytes"]) for item in languages)
+    add(f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" '
+        f'stroke="{C["border_subtle"]}" stroke-width="9"/>')
+    offset = 0
+    if total:
+        for item in languages:
+            length = circumference * max(0, item["bytes"]) / total
+            if length:
+                add(f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" '
+                    f'stroke="{escape(item["color"])}" stroke-width="9" '
+                    f'stroke-dasharray="{length} {circumference}" '
+                    f'stroke-dashoffset="{-offset}" '
+                    f'transform="rotate(-90 {cx} {cy})"/>')
+            offset += length
+    text(cx, cy + 4, "Lang", 10, C["text_muted"], anchor="middle")
+    for i, item in enumerate(languages[:4]):
+        y = p["y"] + 111 + i * 13
+        x = p["x"] + 218
+        circle(x, y - 3, 3, item["color"])
+        text(x + 7, y, item["name"], 10, C["text_secondary"])
+        text(p["x"] + p["width"] - 12, y,
+             f'{item["percentage"]:.1f}%', 10, C["text_primary"], anchor="end")
 
 
 def render_contributions():
-    p = panel(
-        "contribution_activity",
-        metrics["contributions"]["title"]
-    )
-
-    text(
-        p["x"] + 15,
-        p["y"] + 47,
-        "Last 12 months",
-        11, C["text_muted"]
-    )
-
-    for week in range(53):
-        for day in range(7):
-            rect(
-                p["x"] + 15 + week * 6.9,
-                p["y"] + 58 + day * 8,
-                5.5, 6.5,
-                metrics["contributions"]["colors"]["none"],
-                radius=1
-            )
-
-    text(
-        p["x"] + 15,
-        p["y"] + 135,
-        "Contribution data pending",
-        12, C["text_muted"]
-    )
-
-    text(
-        p["x"] + p["width"] / 2,
-        p["y"] + 158,
-        metrics["contributions"]["footer_text"],
-        13, C["heading"],
-        True, "middle"
-    )
+    from datetime import date, timedelta
+    p = panel("contribution_activity", metrics["contributions"]["title"])
+    data = metrics_data["contributions"]
+    days = sorted(data["days"], key=lambda item: item["date"])
+    text(p["x"] + 15, p["y"] + 47,
+         "Last 12 months", 11, C["text_muted"])
+    if days:
+        first = date.fromisoformat(days[0]["date"])
+        start = first - timedelta(days=(first.weekday() + 1) % 7)
+        last = date.fromisoformat(days[-1]["date"])
+        columns = (last - start).days // 7 + 1
+        pitch = min(6.9, (p["width"] - 30) / columns)
+        for item in days:
+            delta = (date.fromisoformat(item["date"]) - start).days
+            week, day = divmod(delta, 7)
+            rect(p["x"] + 15 + week * pitch,
+                 p["y"] + 58 + day * 8,
+                 pitch - 1.2, 6.5, item["color"], radius=1)
+    text(p["x"] + 15, p["y"] + 135,
+         f'{data["total"]} contributions', 12, C["text_muted"])
+    text(p["x"] + p["width"] / 2, p["y"] + 158,
+         metrics["contributions"]["footer_text"],
+         13, C["heading"], True, "middle")
 
 
 def render_connect():

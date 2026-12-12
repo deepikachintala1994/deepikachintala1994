@@ -465,46 +465,193 @@ def render_projects():
         )
 
 
-def render_statistics():
-    p = panel("github_stats", metrics["statistics"]["title"])
-    stats = metrics_data["stats"]
-    for index, (label, key) in enumerate([
-        ("Repositories", "repositories"), ("Commits", "commits"),
-        ("Stars", "stars"), ("Forks", "forks")
-    ]):
-        x = p["x"] + 16 + (index % 2) * 105
-        y = p["y"] + 55 + (index // 2) * 51
-        text(x, y, label, T["stat_label_size"], C["text_muted"])
-        text(x, y + 25, stats.get(key, "N/A"),
-             T["stat_number_size"], C["text_primary"], True)
 
-    languages = metrics_data["languages"]
-    cx = p["x"] + p["width"] - 53
-    cy = p["y"] + 72
-    radius = 25
+def render_statistics():
+    p = panel(
+        "github_stats",
+        metrics["statistics"]["title"]
+    )
+
+    stats = metrics_data["stats"]
+
+    # Statistics cards
+    stat_items = [
+        ("Repositories", "repositories", "repository"),
+        ("Commits", "commits", "commit"),
+        ("Stars", "stars", "star"),
+        ("Forks", "forks", "fork")
+    ]
+
+    left_width = p["width"] * 0.51
+    card_gap = 8
+    card_width = (left_width - 30 - card_gap) / 2
+    card_height = 58
+
+    for index, (label, key, icon_name) in enumerate(stat_items):
+
+        x = p["x"] + 14 + (index % 2) * (
+            card_width + card_gap
+        )
+
+        y = p["y"] + 39 + (index // 2) * (
+            card_height + card_gap
+        )
+
+        rect(
+            x, y,
+            card_width, card_height,
+            C["card_background"],
+            C["border_subtle"],
+            7
+        )
+
+        add(
+            render_icon(
+                icon_name,
+                x + 8,
+                y + 9,
+                14
+            )
+        )
+
+        text(
+            x + 27,
+            y + 20,
+            label,
+            10,
+            C["text_muted"]
+        )
+
+        value = stats.get(key)
+
+        text(
+            x + 10,
+            y + 46,
+            value if value is not None else "N/A",
+            25,
+            C["text_primary"],
+            True
+        )
+
+    # Vertical separator
+    separator_x = p["x"] + left_width
+
+    line(
+        separator_x,
+        p["y"] + 40,
+        separator_x,
+        p["y"] + p["height"] - 15,
+        C["border_subtle"]
+    )
+
+    # Language distribution
+    languages = metrics_data.get("languages") or []
+
+    right_x = separator_x + 10
+    right_width = p["width"] - left_width - 20
+
+    cx = right_x + right_width / 2
+    cy = p["y"] + 83
+
+    text(
+        cx,
+        p["y"] + 43,
+        "Most Used Languages",
+        12,
+        C["heading"],
+        True,
+        "middle"
+    )
+
+    radius = 26
     circumference = 2 * 3.141592653589793 * radius
-    total = sum(max(0, item["bytes"]) for item in languages)
-    add(f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" '
-        f'stroke="{C["border_subtle"]}" stroke-width="9"/>')
+
+    total = sum(
+        max(0, item["bytes"])
+        for item in languages
+    )
+
+    add(
+        f'<circle cx="{cx}" cy="{cy}" '
+        f'r="{radius}" fill="none" '
+        f'stroke="{C["border_subtle"]}" '
+        f'stroke-width="9"/>'
+    )
+
     offset = 0
+
     if total:
         for item in languages:
-            length = circumference * max(0, item["bytes"]) / total
+
+            length = (
+                circumference
+                * max(0, item["bytes"])
+                / total
+            )
+
             if length:
-                add(f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" '
-                    f'stroke="{escape(item["color"])}" stroke-width="9" '
+                add(
+                    f'<circle cx="{cx}" cy="{cy}" '
+                    f'r="{radius}" fill="none" '
+                    f'stroke="{escape(item["color"])}" '
+                    f'stroke-width="9" '
                     f'stroke-dasharray="{length} {circumference}" '
                     f'stroke-dashoffset="{-offset}" '
-                    f'transform="rotate(-90 {cx} {cy})"/>')
+                    f'transform="rotate(-90 {cx} {cy})"/>'
+                )
+
             offset += length
-    text(cx, cy + 4, "Lang", 10, C["text_muted"], anchor="middle")
-    for i, item in enumerate(languages[:4]):
-        y = p["y"] + 111 + i * 13
-        x = p["x"] + 218
-        circle(x, y - 3, 3, item["color"])
-        text(x + 7, y, item["name"], 10, C["text_secondary"])
-        text(p["x"] + p["width"] - 12, y,
-             f'{item["percentage"]:.1f}%', 10, C["text_primary"], anchor="end")
+
+    dominant = (
+        max(languages, key=lambda item: item["bytes"])
+        if languages and total else None
+    )
+
+    center_label = (
+        f'{dominant["percentage"]:.1f}%'
+        if dominant else "N/A"
+    )
+
+    text(
+        cx,
+        cy + 4,
+        center_label,
+        12,
+        C["text_primary"],
+        True,
+        "middle"
+    )
+
+    # Language legend
+    for index, item in enumerate(languages[:4]):
+
+        x = right_x
+        y = p["y"] + 124 + index * 12
+
+        circle(
+            x + 3,
+            y - 3,
+            3,
+            item["color"]
+        )
+
+        text(
+            x + 11,
+            y,
+            item["name"],
+            10,
+            C["text_secondary"]
+        )
+
+        text(
+            p["x"] + p["width"] - 12,
+            y,
+            f'{item["percentage"]:.1f}%',
+            10,
+            C["text_primary"],
+            anchor="end"
+        )
+
 
 
 def render_contributions():

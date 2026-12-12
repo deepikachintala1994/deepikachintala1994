@@ -219,7 +219,7 @@
         </g>
     </g>
 <text x="145.10000000000002" y="599" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" fill="#B4A9C4">Commits</text>
-<text x="128.10000000000002" y="625" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#F5F3FF">30</text>
+<text x="128.10000000000002" y="625" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#F5F3FF">31</text>
 <rect x="22.0" y="645" width="88.10000000000001" height="58" rx="7" fill="#0E0B1B" stroke="#7135AA"/>
 <g transform="translate(30 654) scale(0.583333)"><title>star</title>
         <path d="M12 2l3 7 8 1-6 5 2 7
@@ -297,16 +297,27 @@
 <text x="749.875" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">11/23</text>
 <rect x="770.35" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
 <text x="779.125" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">11/30</text>
-<rect x="799.6" y="608.939393939394" width="17.55" height="61.06060606060606" rx="3" fill="url(#weeklyContributionGradient)"/>
-<text x="808.375" y="603.939393939394" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#E9D5FF">31</text>
+<rect x="799.6" y="606.969696969697" width="17.55" height="63.03030303030303" rx="3" fill="url(#weeklyContributionGradient)"/>
+<text x="808.375" y="601.969696969697" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#E9D5FF">32</text>
 <text x="808.375" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">12/07</text>
-<text x="453" y="706" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#D1D5DB">31 contributions</text>
+<text x="453" y="706" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#D1D5DB">32 contributions</text>
 <text x="823" y="706" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="end" fill="#D8B4FE">Keep Coding</text>
 <rect x="848" y="540" width="344" height="176" rx="10" fill="#090713" stroke="#7135AA"/>
 <text x="863" y="567" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#D8B4FE">Let&#x27;s Connect</text>
-<text x="865" y="602" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#D8B4FE">Linkedin</text>
-<text x="865" y="629" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#D8B4FE">Github</text>
-<text x="865" y="677" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#B4A9C4">United States</text>
+<rect x="862" y="576" width="316" height="45" rx="7" fill="#0E0B1B" stroke="#7135AA"/>
+<rect x="871" y="585" width="27" height="27" rx="6" fill="#171126" stroke="#0A66C2"/>
+<text x="884.5" y="604" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#60A5FA">in</text>
+<text x="907" y="594" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#D8B4FE">LinkedIn</text>
+<text x="907" y="609" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" fill="#B4A9C4">Professional Network</text>
+<path d="M1155 600 L1163 592 M1156 592 H1163 V599" fill="none" stroke="#C084FC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="862" y="628" width="316" height="45" rx="7" fill="#0E0B1B" stroke="#7135AA"/>
+<rect x="871" y="637" width="27" height="27" rx="6" fill="#171126" stroke="#A78BFA"/>
+<g transform="translate(875 641) scale(0.8)" fill="#E9D5FF"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.731.2.08 1.84 1.23 1.84 1.231.07 1.83 2.81 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.930-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.170 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.17.76.84 1.23 1.91 1.23 3.220 4.61-2.81 5.63-5.49 5.93.43.37.81 1.1.81 2.22v3.3c0 .32.22.69.83.57C20.57 21.8 24 17.3 24 1224 5.37 18.63 0 12 0z"/></g>
+<text x="907" y="646" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#D8B4FE">GitHub</text>
+<text x="907" y="661" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" fill="#B4A9C4">Projects &amp; Repositories</text>
+<path d="M1155 652 L1163 644 M1156 644 H1163 V651" fill="none" stroke="#C084FC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(868 683)" fill="none" stroke="#C084FC" stroke-width="1.5"><path d="M7 0C3.1 0 0 3.1 0 7C0 12 7 18 7 18S14 12 14 7C14 3.1 10.9 0 7 0Z"/><circle cx="7" cy="7" r="2.5"/></g>
+<text x="891" y="697" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#D1D5DB">United States</text>
 <rect x="8" y="726" width="1184" height="46" rx="8" fill="#05030A" stroke="none"/>
 <path d="M8 746.0 Q150 722.0 300 746.0 T600 746.0 T900 746.0 T1192 746.0" fill="none" stroke="#7C3AED" stroke-width="0.65" opacity="0.65"/>
 <path d="M8 747.2 Q150 723.2 300 747.2 T600 747.2 T900 747.2 T1192 747.2" fill="none" stroke="#9333EA" stroke-width="0.65" opacity="0.65"/>

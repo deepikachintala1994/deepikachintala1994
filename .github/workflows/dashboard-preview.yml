@@ -4,6 +4,18 @@ name: Generate Dashboard Preview
 on:
   workflow_dispatch:
 
+  schedule:
+    - cron: "17 */6 * * *"
+
+  push:
+    branches:
+      - main
+    paths:
+      - "config/**"
+      - "!config/metrics-data.json"
+      - "scripts/**"
+      - ".github/workflows/dashboard-preview.yml"
+
 permissions:
   contents: write
 
@@ -17,6 +29,7 @@ jobs:
     timeout-minutes: 10
 
     steps:
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -48,14 +61,47 @@ jobs:
 
           for name in required:
               path = Path("config") / name
+
               with path.open(encoding="utf-8") as file:
                   json.load(file)
+
               print(f"Validated: {path}")
           PY
 
       - name: Validate Python syntax
         run: |
           python -m py_compile scripts/generate_dashboard.py
+          python -m py_compile scripts/dashboard_icons.py
+          python -m py_compile scripts/collect_github_metrics.py
+
+      - name: Collect live GitHub metrics
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: |
+          python scripts/collect_github_metrics.py
+
+      - name: Validate collected metrics
+        run: |
+          git diff --exit-code -- config/metrics.json
+
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("config/metrics-data.json")
+
+          if not path.exists():
+              raise FileNotFoundError(path)
+
+          with path.open(encoding="utf-8") as file:
+              data = json.load(file)
+
+          if not isinstance(data, dict) or not data:
+              raise ValueError("Invalid metrics data")
+
+          print("Metrics JSON validation successful")
+          PY
 
       - name: Generate dashboard preview
         env:
@@ -85,16 +131,17 @@ jobs:
           print("File size:", path.stat().st_size)
           PY
 
-      - name: Commit dashboard preview
+      - name: Commit dashboard and metrics
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add assets/dashboard-preview.svg
+          git add config/metrics-data.json
 
           if git diff --cached --quiet; then
             echo "No dashboard changes detected."
           else
-            git commit -m "Generate compact dashboard preview"
+            git commit -m "Refresh dashboard and GitHub metrics"
             git push
           fi

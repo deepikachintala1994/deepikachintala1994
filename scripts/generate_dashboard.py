@@ -656,28 +656,196 @@ def render_statistics():
 
 def render_contributions():
     from datetime import date, timedelta
-    p = panel("contribution_activity", metrics["contributions"]["title"])
+
+    p = panel(
+        "contribution_activity",
+        metrics["contributions"]["title"]
+    )
+
     data = metrics_data["contributions"]
-    days = sorted(data["days"], key=lambda item: item["date"])
-    text(p["x"] + 15, p["y"] + 47,
-         "Last 12 months", 11, C["text_muted"])
+
+    days = sorted(
+        data.get("days") or [],
+        key=lambda item: item["date"]
+    )
+
+    # Premium purple heatmap palette
+    palette = [
+        "#191326",
+        "#39205F",
+        "#6435A5",
+        "#9254DE",
+        "#C084FC"
+    ]
+
+    # Subtitle
+    text(
+        p["x"] + 15,
+        p["y"] + 43,
+        "Last 12 months",
+        11,
+        C["text_muted"]
+    )
+
     if days:
         first = date.fromisoformat(days[0]["date"])
-        start = first - timedelta(days=(first.weekday() + 1) % 7)
         last = date.fromisoformat(days[-1]["date"])
+
+        start = first - timedelta(
+            days=(first.weekday() + 1) % 7
+        )
+
         columns = (last - start).days // 7 + 1
-        pitch = min(6.9, (p["width"] - 30) / columns)
+
+        pitch = min(
+            7.0,
+            (p["width"] - 30) / columns
+        )
+
+        grid_x = p["x"] + 15
+        grid_y = p["y"] + 70
+
+        # Preserve contribution intensity levels
+        active_colors = sorted({
+            item["color"]
+            for item in days
+            if item.get("count", 0) > 0
+        })
+
+        color_map = {}
+
+        for index, color in enumerate(active_colors):
+            level = min(
+                4,
+                1 + index * 4 // max(1, len(active_colors))
+            )
+            color_map[color] = palette[level]
+
+        # Dynamic month labels
+        previous_month = None
+        previous_label_x = grid_x - 40
+
         for item in days:
-            delta = (date.fromisoformat(item["date"]) - start).days
+            current = date.fromisoformat(item["date"])
+
+            delta = (current - start).days
             week, day = divmod(delta, 7)
-            rect(p["x"] + 15 + week * pitch,
-                 p["y"] + 58 + day * 8,
-                 pitch - 1.2, 6.5, item["color"], radius=1)
-    text(p["x"] + 15, p["y"] + 135,
-         f'{data["total"]} contributions', 12, C["text_muted"])
-    text(p["x"] + p["width"] / 2, p["y"] + 158,
-         metrics["contributions"]["footer_text"],
-         13, C["heading"], True, "middle")
+
+            x = grid_x + week * pitch
+            y = grid_y + day * 7.5
+
+            month_key = (current.year, current.month)
+
+            if month_key != previous_month:
+                if (
+                    x - previous_label_x >= 23
+                    and x + 20 <= p["x"] + p["width"] - 10
+                ):
+                    text(
+                        x,
+                        grid_y - 8,
+                        current.strftime("%b"),
+                        9,
+                        C["text_muted"]
+                    )
+
+                    previous_label_x = x
+
+                previous_month = month_key
+
+            count = item.get("count")
+
+            if count == 0:
+                color = palette[0]
+            elif count is None:
+                color = item["color"]
+            else:
+                color = color_map.get(
+                    item["color"],
+                    palette[2]
+                )
+
+            rect(
+                x,
+                y,
+                max(1, pitch - 1.2),
+                6.2,
+                color,
+                radius=1
+            )
+
+    else:
+        text(
+            p["x"] + p["width"] / 2,
+            p["y"] + 95,
+            "Contribution data unavailable",
+            11,
+            C["text_muted"],
+            False,
+            "middle"
+        )
+
+    # Actual contribution count
+    total = data.get("total")
+
+    total_label = (
+        f"{total:,} contributions"
+        if total is not None
+        else "Contributions unavailable"
+    )
+
+    text(
+        p["x"] + 15,
+        p["y"] + 137,
+        total_label,
+        11,
+        C["text_secondary"],
+        True
+    )
+
+    # Contribution intensity legend
+    legend_x = p["x"] + p["width"] - 112
+    legend_y = p["y"] + 129
+
+    text(
+        legend_x - 5,
+        legend_y + 7,
+        "Less",
+        9,
+        C["text_muted"],
+        anchor="end"
+    )
+
+    for index, color in enumerate(palette):
+        rect(
+            legend_x + index * 12,
+            legend_y,
+            9,
+            9,
+            color,
+            radius=2
+        )
+
+    text(
+        legend_x + 63,
+        legend_y + 7,
+        "More",
+        9,
+        C["text_muted"]
+    )
+
+    # Footer
+    text(
+        p["x"] + p["width"] / 2,
+        p["y"] + 162,
+        metrics["contributions"]["footer_text"],
+        12,
+        C["heading"],
+        True,
+        "middle"
+    )
+
+
 
 
 def render_connect():

@@ -1,29 +1,52 @@
 
 import os
 import json
+import time
+
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from collections import defaultdict
 from urllib.request import Request, urlopen
 from urllib.parse import quote
+from urllib.error import HTTPError, URLError
 
-# Repository configuration
+
+# ==================================================
+# 1. LOAD CONFIGURATION
+# ==================================================
+
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config"
-OUTPUT = CONFIG / "metrics.json"
 
-USERNAME = os.getenv(
-    "GITHUB_USERNAME",
-    "deepikachintala1994"
+SETTINGS_FILE = CONFIG / "metrics.json"
+OUTPUT_FILE = CONFIG / "metrics-data.json"
+
+with SETTINGS_FILE.open(encoding="utf-8") as file:
+    settings = json.load(file)
+
+G = settings["github"]
+S = settings["statistics"]
+L = settings["languages"]
+C = settings["contributions"]
+E = settings["error_handling"]
+
+USERNAME = G["username"]
+
+TOKEN = os.getenv(
+    G["token_environment_variable"]
 )
 
-TOKEN = os.getenv("GITHUB_TOKEN")
+REST_API = G["rest_api"].rstrip("/")
+GRAPHQL_API = G["graphql_api"]
 
-REST_API = "https://api.github.com"
-GRAPHQL_API = "https://api.github.com/graphql"
+TIMEOUT = G["request_timeout_seconds"]
+MAX_RETRIES = G["max_retries"]
 
 
-# GitHub API request handler
+# ==================================================
+# 2. GITHUB API REQUEST HANDLER
+# ==================================================
+
 def github_request(url, payload=None):
 
     headers = {
@@ -41,19 +64,61 @@ def github_request(url, payload=None):
         data = json.dumps(payload).encode("utf-8")
         headers["Content-Type"] = "application/json"
 
-    request = Request(
-        url,
-        data=data,
-        headers=headers
-    )
+    for attempt in range(MAX_RETRIES + 1):
 
-    with urlopen(request, timeout=60) as response:
-        return json.loads(
-            response.read().decode("utf-8")
-        )
+        try:
+
+            request = Request(
+                url,
+                data=data,
+                headers=headers
+            )
+
+            with urlopen(
+                request,
+                timeout=TIMEOUT
+            ) as response:
+
+                return json.loads(
+                    response.read().decode("utf-8")
+                )
+
+        except HTTPError as error:
+
+            retryable = error.code in (
+                429, 500, 502, 503, 504
+            )
+
+            if error.code == 403:
+                retryable = bool(
+                    error.headers.get("Retry-After")
+                )
+
+            if not retryable or attempt == MAX_RETRIES:
+                raise
+
+            delay = error.headers.get("Retry-After")
+
+            wait = (
+                int(delay)
+                if delay and delay.isdigit()
+                else 2 ** attempt
+            )
+
+            time.sleep(wait)
+
+        except (URLError, TimeoutError):
+
+            if attempt == MAX_RETRIES:
+                raise
+
+            time.sleep(2 ** attempt)
 
 
-# Retrieve public profile information
+# ==================================================
+# 3. COLLECT PROFILE INFORMATION
+# ==================================================
+
 def get_profile():
 
     return github_request(
@@ -61,11 +126,19 @@ def get_profile():
     )
 
 
-# Retrieve all public repositories
+# ==================================================
+# 4. COLLECT AND FILTER REPOSITORIES
+# ==================================================
+
 def get_repositories():
 
     repositories = []
     page = 1
+
+    excluded = {
+        name.lower()
+        for name in G["exclude_repositories"]
+    }
 
     while True:
 
@@ -77,7 +150,30 @@ def get_repositories():
         if not batch:
             break
 
-        repositories.extend(batch)
+        for repo in batch:
+
+            if (
+                G["public_repositories_only"]
+                and repo.get("private", False)
+            ):
+                continue
+
+            if (
+                not G["include_forks"]
+                and repo.get("fork", False)
+            ):
+                continue
+
+            if (
+                not G["include_archived"]
+                and repo.get("archived", False)
+            ):
+                continue
+
+            if repo["name"].lower() in excluded:
+                continue
+
+            repositories.append(repo)
 
         if len(batch) < 100:
             break
@@ -87,87 +183,171 @@ def get_repositories():
     return repositories
 
 
-# Calculate programming language percentages
+# ==================================================
+# 5. CALCULATE LANGUAGE PERCENTAGES
+# ==================================================
+
 def get_languages(repositories):
+
+    if not L["enabled"]:
+        return []
 
     language_bytes = defaultdict(int)
 
+    excluded = set(
+        L["excluded_languages"]
+    )
+
     for repo in repositories:
 
-        # Exclude forked repositories
-        if repo.get("fork", False):
-            continue
+        name = quote(
+            repo["name"],
+            safe=""
+        )
 
-        name = quote(repo["name"], safe="")
-
-        languages = github_request(
+        result = github_request(
             f"{REST_API}/repos/"
             f"{USERNAME}/{name}/languages"
         )
 
-        for language, count in languages.items():
-            language_bytes[language] += count
+        for language, count in result.items():
+
+            if language not in excluded:
+                language_bytes[language] += count
 
     total = sum(language_bytes.values())
 
     if total == 0:
         return []
 
-    colors = {
-        "Python": "#3572A5",
-        "Jupyter Notebook": "#DA5B0B",
-        "SQL": "#00BFFF",
-        "JavaScript": "#F1E05A",
-        "HTML": "#E34C26",
-        "CSS": "#563D7C",
-        "Shell": "#89E051",
-        "Java": "#B07219",
-        "Hack": "#878787",
-        "PHP": "#4F5D95"
-    }
-
-    result = []
-
-    for language, count in sorted(
+    ranked = sorted(
         language_bytes.items(),
         key=lambda item: item[1],
         reverse=True
+    )
+
+    max_languages = max(
+        1, L["max_languages"]
+    )
+
+    if (
+        L["group_remaining_as_others"]
+        and len(ranked) > max_languages
     ):
 
+        selected = ranked[:max_languages - 1]
+
+        remaining = sum(
+            count
+            for _, count
+            in ranked[max_languages - 1:]
+        )
+
+        selected.append(
+            (L["others_label"], remaining)
+        )
+
+    else:
+
+        selected = ranked[:max_languages]
+
+    colors = L["colors"]
+    fallback = L["fallback_colors"]
+
+    result = []
+
+    for index, (language, count) in enumerate(
+        selected
+    ):
+
+        default_color = (
+            fallback[index % len(fallback)]
+            if fallback else "#A855F7"
+        )
+
         result.append({
+
             "name": language,
+
+            "bytes": count,
+
             "percentage": round(
-                count / total * 100, 2
+                count / total * 100,
+                L["decimal_places"]
             ),
+
             "color": colors.get(
-                language, "#A855F7"
+                language,
+                default_color
             )
         })
 
     return result
 
 
-# Retrieve contribution activity
-def get_contributions():
+# ==================================================
+# 6. CONTRIBUTION HEATMAP COLORS
+# ==================================================
+
+def contribution_color(level):
+
+    mapping = {
+        "NONE": "none",
+        "FIRST_QUARTILE": "low",
+        "SECOND_QUARTILE": "medium",
+        "THIRD_QUARTILE": "high",
+        "FOURTH_QUARTILE": "very_high"
+    }
+
+    key = mapping.get(
+        level, "none"
+    )
+
+    return C["colors"][key]
+
+
+# ==================================================
+# 7. COLLECT GRAPHQL CONTRIBUTIONS
+# ==================================================
+
+def get_contributions(period_days):
 
     if not TOKEN:
+
         raise RuntimeError(
-            "GITHUB_TOKEN is required for GraphQL."
+            "GITHUB_TOKEN is unavailable."
         )
 
+    end = datetime.now(timezone.utc)
+
+    start = end - timedelta(
+        days=period_days
+    )
+
     query = """
-    query($username: String!) {
+    query(
+      $username: String!,
+      $from: DateTime!,
+      $to: DateTime!
+    ) {
       user(login: $username) {
-        contributionsCollection {
+        contributionsCollection(
+          from: $from,
+          to: $to
+        ) {
           totalCommitContributions
+          totalPullRequestContributions
+          totalIssueContributions
+
           contributionCalendar {
             totalContributions
+
             weeks {
               contributionDays {
                 date
-                contributionCount
-                color
                 weekday
+                contributionCount
+                contributionLevel
               }
             }
           }
@@ -177,21 +357,35 @@ def get_contributions():
     """
 
     response = github_request(
+
         GRAPHQL_API,
+
         {
             "query": query,
+
             "variables": {
-                "username": USERNAME
+                "username": USERNAME,
+                "from": start.isoformat(),
+                "to": end.isoformat()
             }
         }
     )
 
     if response.get("errors"):
+
         raise RuntimeError(
             str(response["errors"])
         )
 
-    collection = response["data"]["user"][
+    user = response["data"]["user"]
+
+    if user is None:
+
+        raise RuntimeError(
+            "GitHub user not found."
+        )
+
+    collection = user[
         "contributionsCollection"
     ]
 
@@ -200,111 +394,283 @@ def get_contributions():
     ]
 
     days = []
+    weeks = []
 
     for week in calendar["weeks"]:
 
+        week_days = []
+
         for day in week["contributionDays"]:
 
-            days.append({
+            record = {
+
                 "date": day["date"],
-                "count": day["contributionCount"],
-                "color": day["color"],
-                "weekday": day["weekday"]
-            })
+
+                "weekday": day["weekday"],
+
+                "count": day[
+                    "contributionCount"
+                ],
+
+                "level": day[
+                    "contributionLevel"
+                ],
+
+                "color": contribution_color(
+                    day["contributionLevel"]
+                )
+            }
+
+            days.append(record)
+            week_days.append(record)
+
+        weeks.append(week_days)
 
     return {
+
         "commits": collection[
             "totalCommitContributions"
         ],
+
+        "pull_requests": collection[
+            "totalPullRequestContributions"
+        ],
+
+        "issues": collection[
+            "totalIssueContributions"
+        ],
+
         "total": calendar[
             "totalContributions"
         ],
-        "days": days
+
+        "days": days,
+
+        "weeks": weeks,
+
+        "period_days": period_days
     }
 
 
-# Main data collection process
+# ==================================================
+# 8. LOAD PREVIOUS SUCCESSFUL DATA
+# ==================================================
+
+def load_previous_data():
+
+    if not OUTPUT_FILE.exists():
+        return {}
+
+    try:
+
+        return json.loads(
+            OUTPUT_FILE.read_text(
+                encoding="utf-8"
+            )
+        )
+
+    except (OSError, ValueError):
+
+        return {}
+
+
+# ==================================================
+# 9. MAIN DATA COLLECTION PIPELINE
+# ==================================================
+
 def main():
 
-    print("Collecting GitHub profile metrics...")
+    print("Starting GitHub metrics collection...")
+
+    previous = load_previous_data()
 
     profile = get_profile()
+
     repositories = get_repositories()
 
+    print(
+        f"Eligible repositories: "
+        f"{len(repositories)}"
+    )
+
     stars = sum(
-        repo.get("stargazers_count", 0)
+        repo["stargazers_count"]
         for repo in repositories
     )
 
     forks = sum(
-        repo.get("forks_count", 0)
+        repo["forks_count"]
         for repo in repositories
     )
 
-    languages = get_languages(repositories)
+    languages = get_languages(
+        repositories
+    )
 
-    try:
-        contributions = get_contributions()
+    contributions = {
 
-    except Exception as error:
+        "commits": None,
+        "pull_requests": None,
+        "issues": None,
+        "total": None,
+        "days": [],
+        "weeks": [],
+        "period_days": C["period_days"]
+    }
 
-        print(
-            f"Contribution collection unavailable: {error}"
-        )
+    contribution_status = "disabled"
 
-        contributions = {
-            "commits": None,
-            "total": None,
-            "days": []
-        }
+    commit_count = None
+    pull_requests = None
+    issues = None
+
+    needs_statistics = (
+        S["enabled"]
+        and any([
+            S["show_commits"],
+            S["show_pull_requests"],
+            S["show_issues"]
+        ])
+    )
+
+    if C["enabled"] or needs_statistics:
+
+        try:
+
+            if C["enabled"]:
+
+                contributions = get_contributions(
+                    C["period_days"]
+                )
+
+            if needs_statistics:
+
+                if (
+                    C["enabled"]
+                    and S["commit_period_days"]
+                    == C["period_days"]
+                ):
+
+                    stat_data = contributions
+
+                else:
+
+                    stat_data = get_contributions(
+                        S["commit_period_days"]
+                    )
+
+                commit_count = stat_data["commits"]
+                pull_requests = stat_data["pull_requests"]
+                issues = stat_data["issues"]
+
+            contribution_status = "success"
+
+        except Exception as error:
+
+            if E["log_api_errors"]:
+
+                print(
+                    "Contribution API unavailable:",
+                    str(error)
+                )
+
+            contribution_status = "unavailable"
+
+            if E["preserve_last_successful_dashboard"]:
+
+                if previous:
+
+                    print(
+                        "Preserving previous metrics."
+                    )
+
+                    raise RuntimeError(
+                        "Contribution refresh failed."
+                    ) from error
 
     metrics = {
+
         "username": USERNAME,
 
-        "last_updated": datetime.now(
-            timezone.utc
-        ).isoformat(),
-
         "stats": {
-            "repositories": profile.get(
-                "public_repos", 0
-            ),
-            "commits": contributions["commits"],
+
+            "repositories": len(repositories),
+
+            "commits": commit_count,
+
             "stars": stars,
+
             "forks": forks,
-            "followers": profile.get(
-                "followers", 0
-            ),
-            "following": profile.get(
-                "following", 0
-            )
+
+            "followers": profile.get("followers"),
+
+            "following": profile.get("following"),
+
+            "pull_requests": pull_requests,
+
+            "issues": issues,
+
+            "commit_period_days": S[
+                "commit_period_days"
+            ]
         },
 
         "languages": languages,
 
-        "contributions": {
-            "total": contributions["total"],
-            "days": contributions["days"]
+        "contributions": contributions,
+
+        "collection_status": {
+            "repositories": "success",
+            "languages": "success",
+            "contributions": contribution_status
         }
     }
+
+    previous_values = {
+        key: value
+        for key, value in previous.items()
+        if key != "last_updated"
+    }
+
+    if (
+        settings["refresh"]["update_only_when_changed"]
+        and previous_values == metrics
+    ):
+
+        print("No metric changes detected.")
+        return
+
+    metrics["last_updated"] = datetime.now(
+        timezone.utc
+    ).isoformat()
 
     CONFIG.mkdir(
         parents=True,
         exist_ok=True
     )
 
-    temporary = OUTPUT.with_suffix(".tmp")
+    temporary = OUTPUT_FILE.with_suffix(".tmp")
 
     temporary.write_text(
-        json.dumps(metrics, indent=2),
+
+        json.dumps(
+            metrics,
+            indent=2,
+            ensure_ascii=False
+        ),
+
         encoding="utf-8"
     )
 
-    temporary.replace(OUTPUT)
+    temporary.replace(OUTPUT_FILE)
 
     print("GitHub metrics collected successfully.")
-    print(f"Output file: {OUTPUT}")
+    print(f"Output: {OUTPUT_FILE}")
 
+
+# ==================================================
+# 10. EXECUTE SCRIPT
+# ==================================================
 
 if __name__ == "__main__":
     main()

@@ -867,30 +867,164 @@ def render_contributions():
 
 
 
+
 def render_connect():
     p = panel("connect", "Let's Connect")
 
-    for index, (name, url) in enumerate(
-        profile["social_links"].items()
-    ):
-        if not url:
-            continue
+    contacts = {
+        "linkedin": (
+            "LinkedIn",
+            "Professional Network",
+            "#0A66C2"
+        ),
+        "github": (
+            "GitHub",
+            "Projects & Repositories",
+            "#A78BFA"
+        )
+    }
 
+    card_x = p["x"] + 14
+    card_width = p["width"] - 28
+    card_height = 45
+
+    active_links = [
+        (name.lower(), url)
+        for name, url in profile["social_links"].items()
+        if url and name.lower() in contacts
+    ]
+
+    for index, (name, url) in enumerate(active_links):
+
+        label, description, accent = contacts[name]
+
+        x = card_x
+        y = p["y"] + 36 + index * 52
+
+        # Contact card background
+        rect(
+            x,
+            y,
+            card_width,
+            card_height,
+            C["card_background"],
+            C["border_subtle"],
+            7
+        )
+
+        # Icon background
+        rect(
+            x + 9,
+            y + 9,
+            27,
+            27,
+            "#171126",
+            accent,
+            6
+        )
+
+        # LinkedIn icon
+        if name == "linkedin":
+            text(
+                x + 22.5,
+                y + 28,
+                "in",
+                17,
+                "#60A5FA",
+                True,
+                "middle"
+            )
+
+        # GitHub icon
+        elif name == "github":
+            add(
+                f'<g transform="translate({x + 13} {y + 13}) '
+                f'scale(0.8)" fill="#E9D5FF">'
+                '<path d="M12 0C5.37 0 0 5.37 0 12'
+                'c0 5.3 3.44 9.8 8.21 11.39'
+                '.6.11.82-.26.82-.58'
+                'v-2.23c-3.34.73-4.04-1.42-4.04-1.42'
+                '-.55-1.39-1.33-1.76-1.33-1.76'
+                '-1.09-.75.08-.73.08-.73'
+                '1.2.08 1.84 1.23 1.84 1.23'
+                '1.07 1.83 2.81 1.3 3.49.99'
+                '.11-.78.42-1.3.76-1.6'
+                '-2.67-.3-5.47-1.33-5.47-5.93'
+                '0-1.31.47-2.38 1.23-3.22'
+                '-.12-.3-.53-1.52.12-3.17'
+                '0 0 1.01-.32 3.3 1.23'
+                'a11.5 11.5 0 0 1 6 0'
+                'c2.29-1.55 3.3-1.23 3.3-1.23'
+                '.65 1.65.24 2.87.12 3.17'
+                '.76.84 1.23 1.91 1.23 3.22'
+                '0 4.61-2.81 5.63-5.49 5.93'
+                '.43.37.81 1.1.81 2.22'
+                'v3.3c0 .32.22.69.83.57'
+                'C20.57 21.8 24 17.3 24 12'
+                '24 5.37 18.63 0 12 0z"/>'
+                '</g>'
+            )
+
+        # Contact title
         text(
-            p["x"] + 17,
-            p["y"] + 62 + index * 27,
-            name.capitalize(),
-            T["contact_size"] + 2,
+            x + 45,
+            y + 18,
+            label,
+            14,
             C["heading"],
             True
         )
 
-    text(
-        p["x"] + 17,
-        p["y"] + 137,
-        profile["location"],
-        12, C["text_muted"]
+        # Contact description
+        text(
+            x + 45,
+            y + 33,
+            description,
+            11,
+            C["text_muted"]
+        )
+
+        # Decorative external-link arrow
+        arrow_x = x + card_width - 19
+        arrow_y = y + 16
+
+        add(
+            f'<path d="M{arrow_x - 4} {arrow_y + 8} '
+            f'L{arrow_x + 4} {arrow_y} '
+            f'M{arrow_x - 3} {arrow_y} '
+            f'H{arrow_x + 4} V{arrow_y + 7}" '
+            'fill="none" stroke="#C084FC" '
+            'stroke-width="1.5" '
+            'stroke-linecap="round" '
+            'stroke-linejoin="round"/>'
+        )
+
+    # Location
+    location_x = p["x"] + 20
+    location_y = p["y"] + 155
+
+    add(
+        f'<g transform="translate({location_x} '
+        f'{location_y - 12})" '
+        'fill="none" stroke="#C084FC" '
+        'stroke-width="1.5">'
+        '<path d="M7 0C3.1 0 0 3.1 0 7'
+        'C0 12 7 18 7 18'
+        'S14 12 14 7C14 3.1 10.9 0 7 0Z"/>'
+        '<circle cx="7" cy="7" r="2.5"/>'
+        '</g>'
     )
+
+    text(
+        location_x + 23,
+        location_y + 2,
+        profile["location"],
+        12,
+        C["text_secondary"]
+    )
+
+
+
 
 
 def render_footer():

@@ -6,7 +6,7 @@ import textwrap
 from pathlib import Path
 from html import escape
 from PIL import Image
-
+from dashboard_icons import render_icon
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config"
 ASSETS = ROOT / "assets"
@@ -246,6 +246,7 @@ def render_header():
     render_technologies()
 
 
+
 def render_technologies():
     cfg = technologies["display"]
 
@@ -266,32 +267,46 @@ def render_technologies():
         available - gap * (len(items) - 1)
     ) / len(items)
 
+    height = cfg["badge_height"]
     y = p["y"] + p["height"] - 54
 
     for index, item in enumerate(items):
+
         x = p["x"] + 12 + index * (width + gap)
 
         rect(
-            x, y, width,
-            cfg["badge_height"],
+            x, y, width, height,
             C["card_background"],
             C["border_subtle"],
             cfg["badge_radius"]
         )
 
-        circle(
-            x + 12, y + 21,
-            3.5, item["color"]
+        icon_size = min(22, height - 10)
+
+        add(
+            render_icon(
+                item["name"],
+                x + 9,
+                y + (height - icon_size) / 2,
+                icon_size
+            )
+        )
+
+        label = item["name"]
+
+        font_size = min(
+            cfg["font_size"],
+            (width - icon_size - 24)
+            / max(1, len(label) * 0.62)
         )
 
         text(
-            x + width / 2 + 5,
-            y + 26,
-            item["name"],
-            cfg["font_size"],
+            x + icon_size + 16,
+            y + height / 2 + font_size * 0.35,
+            label,
+            font_size,
             C["text_primary"],
-            True,
-            "middle"
+            True
         )
 
 
@@ -385,11 +400,19 @@ def render_projects():
             6
         )
 
-        text(
-            x + 27, y + 32,
-            str(index + 1).zfill(2),
-            13, item["icon_color"],
-            True, "middle"
+        project_icons = [
+            "ecommerce",
+            "healthcare",
+            "autonomous-driving"
+        ]
+
+        add(
+            render_icon(
+                project_icons[index],
+                x + 16,
+                y + 16,
+                22
+            )
         )
 
         title = item["title"]

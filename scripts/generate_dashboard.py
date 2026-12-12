@@ -656,6 +656,8 @@ def render_statistics():
 
 def render_contributions():
     from datetime import date, timedelta
+    from collections import defaultdict
+    from math import ceil
 
     p = panel(
         "contribution_activity",
@@ -669,181 +671,198 @@ def render_contributions():
         key=lambda item: item["date"]
     )
 
-    # Premium purple heatmap palette
-    palette = [
-        "#191326",
-        "#39205F",
-        "#6435A5",
-        "#9254DE",
-        "#C084FC"
-    ]
+    # Chart configuration
+    chart_x = p["x"] + 34
+    chart_y = p["y"] + 65
+    chart_width = p["width"] - 49
+    chart_height = 65
+    baseline = chart_y + chart_height
 
     # Subtitle
     text(
         p["x"] + 15,
         p["y"] + 43,
-        "Last 12 months",
+        "Weekly activity | Last 12 weeks",
         11,
         C["text_muted"]
     )
 
-    if days:
-        first = date.fromisoformat(days[0]["date"])
-        last = date.fromisoformat(days[-1]["date"])
-
-        start = first - timedelta(
-            days=(first.weekday() + 1) % 7
-        )
-
-        columns = (last - start).days // 7 + 1
-
-        pitch = min(
-            7.0,
-            (p["width"] - 30) / columns
-        )
-
-        grid_x = p["x"] + 15
-        grid_y = p["y"] + 70
-
-        # Preserve contribution intensity levels
-        active_colors = sorted({
-            item["color"]
-            for item in days
-            if item.get("count", 0) > 0
-        })
-
-        color_map = {}
-
-        for index, color in enumerate(active_colors):
-            level = min(
-                4,
-                1 + index * 4 // max(1, len(active_colors))
-            )
-            color_map[color] = palette[level]
-
-        # Dynamic month labels
-        previous_month = None
-        previous_label_x = grid_x - 40
-
-        for item in days:
-            current = date.fromisoformat(item["date"])
-
-            delta = (current - start).days
-            week, day = divmod(delta, 7)
-
-            x = grid_x + week * pitch
-            y = grid_y + day * 7.5
-
-            month_key = (current.year, current.month)
-
-            if month_key != previous_month:
-                if (
-                    x - previous_label_x >= 23
-                    and x + 20 <= p["x"] + p["width"] - 10
-                ):
-                    text(
-                        x,
-                        grid_y - 8,
-                        current.strftime("%b"),
-                        9,
-                        C["text_muted"]
-                    )
-
-                    previous_label_x = x
-
-                previous_month = month_key
-
-            count = item.get("count")
-
-            if count == 0:
-                color = palette[0]
-            elif count is None:
-                color = item["color"]
-            else:
-                color = color_map.get(
-                    item["color"],
-                    palette[2]
-                )
-
-            rect(
-                x,
-                y,
-                max(1, pitch - 1.2),
-                6.2,
-                color,
-                radius=1
-            )
-
-    else:
+    if not days:
         text(
             p["x"] + p["width"] / 2,
-            p["y"] + 95,
+            p["y"] + 100,
             "Contribution data unavailable",
-            11,
+            12,
+            C["text_muted"],
+            False,
+            "middle"
+        )
+        return
+
+    # Aggregate daily contributions into calendar weeks
+    weekly_counts = defaultdict(int)
+
+    for item in days:
+        current = date.fromisoformat(item["date"])
+
+        week_start = current - timedelta(
+            days=current.weekday()
+        )
+
+        weekly_counts[week_start] += int(
+            item["count"]
+        )
+
+    # Identify the latest 12 calendar weeks
+    latest = date.fromisoformat(days[-1]["date"])
+
+    current_week = latest - timedelta(
+        days=latest.weekday()
+    )
+
+    weeks = [
+        current_week - timedelta(weeks=11 - index)
+        for index in range(12)
+    ]
+
+    values = [
+        weekly_counts.get(week, 0)
+        for week in weeks
+    ]
+
+    # Dynamic Y-axis scale
+    maximum = max(values)
+
+    tick_step = max(
+        1,
+        ceil(maximum / 3)
+    )
+
+    axis_max = tick_step * 3
+
+    # Horizontal grid lines and Y-axis labels
+    for index in range(4):
+
+        value = index * tick_step
+
+        y = baseline - (
+            value / axis_max
+        ) * chart_height
+
+        add(
+            f'<line x1="{chart_x}" y1="{y}" '
+            f'x2="{chart_x + chart_width}" y2="{y}" '
+            f'stroke="{C["border_subtle"]}" '
+            f'stroke-width="0.7" '
+            f'stroke-dasharray="3 4"/>'
+        )
+
+        text(
+            chart_x - 7,
+            y + 3,
+            str(value),
+            9,
+            C["text_muted"],
+            anchor="end"
+        )
+
+    # Premium purple gradient
+    add(
+        '<defs>'
+        '<linearGradient id="weeklyContributionGradient" '
+        'x1="0%" y1="100%" x2="0%" y2="0%">'
+        '<stop offset="0%" stop-color="#5521A0"/>'
+        '<stop offset="100%" stop-color="#C084FC"/>'
+        '</linearGradient>'
+        '</defs>'
+    )
+
+    slot_width = chart_width / 12
+    bar_width = slot_width * 0.60
+
+    # Draw weekly contribution bars
+    for index, (week, value) in enumerate(
+        zip(weeks, values)
+    ):
+
+        x = (
+            chart_x
+            + index * slot_width
+            + (slot_width - bar_width) / 2
+        )
+
+        height = (
+            value / axis_max
+        ) * chart_height
+
+        if value > 0:
+
+            add(
+                f'<rect x="{x}" '
+                f'y="{baseline - height}" '
+                f'width="{bar_width}" '
+                f'height="{height}" '
+                f'rx="3" '
+                f'fill="url(#weeklyContributionGradient)"/>'
+            )
+
+            # Actual weekly contribution count
+            text(
+                x + bar_width / 2,
+                baseline - height - 5,
+                str(value),
+                10,
+                "#E9D5FF",
+                True,
+                "middle"
+            )
+
+        else:
+
+            # Zero-activity baseline marker
+            rect(
+                x,
+                baseline - 1,
+                bar_width,
+                1,
+                "#39205F",
+                radius=0
+            )
+
+        # Week starting date
+        text(
+            x + bar_width / 2,
+            baseline + 14,
+            week.strftime("%m/%d"),
+            8,
             C["text_muted"],
             False,
             "middle"
         )
 
-    # Actual contribution count
-    total = data.get("total")
-
-    total_label = (
-        f"{total:,} contributions"
-        if total is not None
-        else "Contributions unavailable"
-    )
+    # Total contributions during the last 12 weeks
+    total = sum(values)
 
     text(
         p["x"] + 15,
-        p["y"] + 137,
-        total_label,
+        p["y"] + 166,
+        f"{total:,} contributions",
         11,
         C["text_secondary"],
         True
     )
 
-    # Contribution intensity legend
-    legend_x = p["x"] + p["width"] - 112
-    legend_y = p["y"] + 129
-
+    # Footer message
     text(
-        legend_x - 5,
-        legend_y + 7,
-        "Less",
-        9,
-        C["text_muted"],
-        anchor="end"
-    )
-
-    for index, color in enumerate(palette):
-        rect(
-            legend_x + index * 12,
-            legend_y,
-            9,
-            9,
-            color,
-            radius=2
-        )
-
-    text(
-        legend_x + 63,
-        legend_y + 7,
-        "More",
-        9,
-        C["text_muted"]
-    )
-
-    # Footer
-    text(
-        p["x"] + p["width"] / 2,
-        p["y"] + 162,
+        p["x"] + p["width"] - 15,
+        p["y"] + 166,
         metrics["contributions"]["footer_text"],
-        12,
+        11,
         C["heading"],
         True,
-        "middle"
+        "end"
     )
+
 
 
 

@@ -320,24 +320,24 @@ def render_about():
     y = p["y"]
 
     wrapped_text(
-        x, y + 51,
+        x, y + 48,
         about["about_me"]["description"],
         p["width"] - 30,
-        T["body_size"],
-        18,
-        5,
+        T["body_size"] - 1,
+        14,
+        8,
         C["text_secondary"]
     )
 
     line(
-        x, y + 137,
+        x, y + 155,
         p["x"] + p["width"] - 15,
-        y + 137,
+        y + 155,
         C["border_subtle"]
     )
 
     text(
-        x, y + 160,
+        x, y + 176,
         about["focus_areas"]["title"],
         T["section_heading_size"],
         C["heading"],
@@ -347,7 +347,7 @@ def render_about():
     for index, item in enumerate(
         about["focus_areas"]["items"][:5]
     ):
-        item_y = y + 181 + index * 20
+        item_y = y + 195 + index * 17
 
         circle(
             x + 5, item_y - 4,
@@ -359,7 +359,6 @@ def render_about():
             item,
             T["focus_area_size"]
         )
-
 
 def render_projects():
     p = panel(

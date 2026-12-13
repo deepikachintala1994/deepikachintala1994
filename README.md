@@ -22,6 +22,9 @@
   <a href="https://kafka.apache.org/"><img src="./assets/apache-kafka.svg" width="11.8%" alt="Apache Kafka" /></a>
 </div>
 
+
+
+
 <!-- ABOUT ME AND FEATURED PROJECTS -->
 
 
@@ -34,9 +37,10 @@
     <img src="./assets/profile-about.svg" width="28%" alt="About Me and Key Focus Areas" />
   </picture>
   <a href="https://github.com/deepikachintala1994/ecommerce-recommendation-system"><img src="./assets/project-ecommerce-recommendation.svg" width="22.5%" alt="E-commerce Recommendation System" /></a>
-  <img src="./assets/project-healthcare-disease-prediction.svg" width="22.5%" alt="Healthcare Chronic Disease Prediction" />
-  <img src="./assets/project-ev-autonomous-driving.svg" width="22.5%" alt="EV Autonomous Driving" />
+  <a href="https://github.com/deepikachintala1994/healthcare-disease-prediction"><img src="./assets/project-healthcare-disease-prediction.svg" width="22.5%" alt="Healthcare Chronic Disease Prediction" /></a>
+  <a href="https://github.com/deepikachintala1994/ev-autonomous-driving"><img src="./assets/project-ev-autonomous-driving.svg" width="22.5%" alt="EV Autonomous Driving" /></a>
 </div>
+
 
 
 <!-- DYNAMIC GITHUB STATISTICS -->

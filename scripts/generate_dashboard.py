@@ -1187,6 +1187,52 @@ def export_technology_cards():
             f"({output.stat().st_size} bytes)"
         )
 
+def export_panel(filename, panel_name, render_function):
+    p = L[panel_name]
+
+    x = p["x"] - 1
+    y = p["y"] - 1
+
+    width = p["width"] + 2
+    height = p["height"] + 2
+
+    start = len(svg)
+
+    try:
+        rect(
+            x, y, width, height,
+            C["background"],
+            radius=0
+        )
+
+        render_function()
+
+        content = "\n".join(svg[start:])
+
+    finally:
+        del svg[start:]
+
+    section = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" '
+        f'width="{width}" height="{height}" '
+        f'viewBox="{x} {y} {width} {height}">\n'
+        f'{content}\n'
+        '</svg>'
+    )
+
+    output = ASSETS / filename
+
+    output.write_text(
+        section,
+        encoding="utf-8"
+    )
+
+    print(
+        f"Panel generated: {filename} "
+        f"({output.stat().st_size} bytes)"
+    )
+
+
 
 def export_profile_header():
     p = L["header"]
@@ -1270,7 +1316,33 @@ def main():
     
     export_technology_cards()
     export_profile_header()
+
+    export_panel(
+        "profile-about.svg",
+        "about_me",
+        render_about
+    )
+
+    export_panel(
+        "profile-statistics.svg",
+        "github_stats",
+        render_statistics
+    )
+
+    export_panel(
+        "profile-contributions.svg",
+        "contribution_activity",
+        render_contributions
+    )
+
+    export_panel(
+        "profile-footer.svg",
+        "footer",
+        render_footer
+    )
+
     print(f"Dashboard generated: {output}")
+
 
 
 if __name__ == "__main__":

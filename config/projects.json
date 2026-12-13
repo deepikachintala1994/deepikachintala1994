@@ -25,7 +25,7 @@
         "PySpark",
         "Apache Kafka"
       ],
-      "status": "Planned",
+      "status": "In Development",
       "repository": "",
       "repository_url": "",
       "auto_metrics": true

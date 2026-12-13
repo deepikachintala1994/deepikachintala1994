@@ -175,7 +175,7 @@ def render_artwork():
     )
 
 
-def render_header():
+def render_header(include_technologies=True):
     p = panel("header")
 
     x = p["x"] + 18
@@ -243,7 +243,8 @@ def render_header():
         terminal=True
     )
 
-    render_technologies()
+    if include_technologies:
+        render_technologies()
 
 
 
@@ -1187,6 +1188,54 @@ def export_technology_cards():
         )
 
 
+def export_profile_header():
+    p = L["header"]
+
+    original_height = p["height"]
+    start = len(svg)
+
+    header_height = 170
+
+    try:
+        p["height"] = header_height
+
+        render_header(
+            include_technologies=False
+        )
+
+        content = "\n".join(svg[start:])
+
+    finally:
+        p["height"] = original_height
+        del svg[start:]
+
+    x = p["x"] - 1
+    y = p["y"] - 1
+
+    width = p["width"] + 2
+    height = header_height + 2
+
+    section = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" '
+        f'width="{width}" height="{height}" '
+        f'viewBox="{x} {y} {width} {height}">\n'
+        f'{content}\n'
+        '</svg>'
+    )
+
+    output = ASSETS / "profile-header.svg"
+
+    output.write_text(
+        section,
+        encoding="utf-8"
+    )
+
+    print(
+        f"Profile header generated: {output.name} "
+        f"({output.stat().st_size} bytes)"
+    )
+
+
 
 
 def main():
@@ -1218,7 +1267,9 @@ def main():
         "\n".join(svg),
         encoding="utf-8"
     )
+    
     export_technology_cards()
+    export_profile_header()
     print(f"Dashboard generated: {output}")
 
 

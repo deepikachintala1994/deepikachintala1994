@@ -1104,7 +1104,6 @@ def export_technology_cards():
         return
 
     p = L["header"]
-
     gap = cfg["badge_gap"]
     available = p["width"] - 24
 
@@ -1113,24 +1112,82 @@ def export_technology_cards():
     ) / len(items)
 
     height = cfg["badge_height"]
-    y = p["y"] + p["height"] - 54
 
-    for index, item in enumerate(items):
+    for item in items:
 
-        x = p["x"] + 12 + index * (width + gap)
+        start = len(svg)
+
+        rect(
+            0, 0, width + 2, height + 2,
+            C["background"],
+            radius=0
+        )
+
+        rect(
+            1, 1, width, height,
+            C["card_background"],
+            C["border_subtle"],
+            cfg["badge_radius"]
+        )
+
+        icon_size = min(22, height - 10)
+
+        add(
+            render_icon(
+                item["name"],
+                10,
+                1 + (height - icon_size) / 2,
+                icon_size
+            )
+        )
+
+        label = item["name"]
+
+        font_size = min(
+            cfg["font_size"],
+            (width - icon_size - 24)
+            / max(1, len(label) * 0.62)
+        )
+
+        text(
+            icon_size + 17,
+            1 + height / 2 + font_size * 0.35,
+            label,
+            font_size,
+            C["text_primary"],
+            True
+        )
+
+        content = "\n".join(svg[start:])
+        del svg[start:]
 
         filename = (
             item["name"].lower().replace(" ", "-")
             + ".svg"
         )
 
-        export_svg_section(
-            filename,
-            x - 1,
-            y - 1,
-            width + 2,
-            height + 2
+        section = (
+            f'<svg xmlns="http://www.w3.org/2000/svg" '
+            f'width="{width + 2}" height="{height + 2}" '
+            f'viewBox="0 0 {width + 2} {height + 2}">\n'
+            f'{content}\n'
+            '</svg>'
         )
+
+        output = ASSETS / filename
+
+        output.write_text(
+            section,
+            encoding="utf-8"
+        )
+
+        print(
+            f"Technology card generated: {filename} "
+            f"({output.stat().st_size} bytes)"
+        )
+
+
+
 
 def main():
     add(

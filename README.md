@@ -26,11 +26,12 @@
   <img src="./assets/project-ev-autonomous-driving.svg" width="22.5%" alt="EV Autonomous Driving" />
 </div>
 
+
 <!-- DYNAMIC GITHUB STATISTICS -->
 
 <div align="center">
-  <img src="./assets/profile-statistics.svg" width="50%" alt="GitHub Statistics" />
-  <img src="./assets/profile-contributions.svg" width="47.6%" alt="Contribution Activity" />
+  <img src="./assets/profile-statistics.svg" width="40%" alt="GitHub Statistics" />
+  <img src="./assets/profile-contributions.svg" width="38.1%" alt="Contribution Activity" />
 </div>
 
 <!-- CLICKABLE PROFESSIONAL CONTACTS -->

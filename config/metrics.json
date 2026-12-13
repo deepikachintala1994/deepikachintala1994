@@ -7,7 +7,7 @@
     "token_environment_variable": "GITHUB_TOKEN",
     "public_repositories_only": true,
     "include_forks": false,
-    "include_archived": true,
+    "include_archived": false,
     "exclude_repositories": [
       "deepikachintala1994"
     ],

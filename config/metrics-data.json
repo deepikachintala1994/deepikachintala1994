@@ -1,7 +1,7 @@
 {
   "username": "deepikachintala1994",
   "stats": {
-    "repositories": 5,
+    "repositories": 0,
     "commits": 55,
     "stars": 0,
     "forks": 0,
@@ -11,32 +11,7 @@
     "issues": 0,
     "commit_period_days": 365
   },
-  "languages": [
-    {
-      "name": "Jupyter Notebook",
-      "bytes": 8806653,
-      "percentage": 99.7,
-      "color": "#F37626"
-    },
-    {
-      "name": "Hack",
-      "bytes": 12559,
-      "percentage": 0.1,
-      "color": "#878787"
-    },
-    {
-      "name": "PHP",
-      "bytes": 7414,
-      "percentage": 0.1,
-      "color": "#777BB4"
-    },
-    {
-      "name": "Others",
-      "bytes": 3080,
-      "percentage": 0.0,
-      "color": "#A1A1AA"
-    }
-  ],
+  "languages": [],
   "contributions": {
     "commits": 55,
     "pull_requests": 0,
@@ -5269,5 +5244,5 @@
     "languages": "success",
     "contributions": "success"
   },
-  "last_updated": "2026-12-13T04:22:08.770971+00:00"
+  "last_updated": "2026-12-13T04:36:39.129594+00:00"
 }

@@ -223,7 +223,7 @@
         </g>
     </g>
 <text x="145.10000000000002" y="599" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" fill="#B4A9C4">Commits (1Y)</text>
-<text x="128.10000000000002" y="625" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#F5F3FF">39</text>
+<text x="128.10000000000002" y="625" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#F5F3FF">40</text>
 <rect x="22.0" y="645" width="88.10000000000001" height="58" rx="7" fill="#0E0B1B" stroke="#7135AA"/>
 <g transform="translate(30 654) scale(0.583333)"><title>star</title>
         <path d="M12 2l3 7 8 1-6 5 2 7
@@ -269,7 +269,7 @@
 <text x="416" y="700" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="end" fill="#F5F3FF">0.0%</text>
 <rect x="438" y="540" width="400" height="176" rx="10" fill="#090713" stroke="#7135AA"/>
 <text x="453" y="567" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#D8B4FE">Contribution Activity</text>
-<text x="453" y="583" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" fill="#B4A9C4">Weekly activity | Last 12 weeks</text>
+<text x="453" y="583" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" fill="#B4A9C4">Weekly activity | Last 24 weeks</text>
 <line x1="472" y1="670.0" x2="823" y2="670.0" stroke="#7135AA" stroke-width="0.7" stroke-dasharray="3 4"/>
 <text x="465" y="673.0" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#B4A9C4">0</text>
 <line x1="472" y1="648.3333333333334" x2="823" y2="648.3333333333334" stroke="#7135AA" stroke-width="0.7" stroke-dasharray="3 4"/>
@@ -279,32 +279,44 @@
 <line x1="472" y1="605.0" x2="823" y2="605.0" stroke="#7135AA" stroke-width="0.7" stroke-dasharray="3 4"/>
 <text x="465" y="608.0" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#B4A9C4">42</text>
 <defs><linearGradient id="weeklyContributionGradient" x1="0%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#5521A0"/><stop offset="100%" stop-color="#C084FC"/></linearGradient></defs>
-<rect x="477.85" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="486.625" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">09/21</text>
-<rect x="507.1" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="515.875" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">09/28</text>
-<rect x="536.35" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="545.125" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">10/05</text>
-<rect x="565.6" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="574.375" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">10/12</text>
-<rect x="594.85" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="603.625" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">10/19</text>
-<rect x="624.1" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="632.875" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">10/26</text>
-<rect x="653.35" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="662.125" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">11/02</text>
-<rect x="682.6" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="691.375" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">11/09</text>
-<rect x="711.85" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="720.625" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">11/16</text>
-<rect x="741.1" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="749.875" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">11/23</text>
-<rect x="770.35" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="779.125" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">11/30</text>
-<rect x="799.6" y="608.0952380952381" width="17.55" height="61.9047619047619" rx="3" fill="url(#weeklyContributionGradient)"/>
-<text x="808.375" y="603.0952380952381" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#E9D5FF">40</text>
-<text x="808.375" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">12/07</text>
-<text x="453" y="706" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#D1D5DB">40 contributions</text>
+<rect x="474.925" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<text x="479.3125" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">06/29</text>
+<rect x="489.55" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<rect x="504.175" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<text x="508.5625" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">07/13</text>
+<rect x="518.8" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<rect x="533.425" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<text x="537.8125" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">07/27</text>
+<rect x="548.05" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<rect x="562.675" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<text x="567.0625" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">08/10</text>
+<rect x="577.3" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<rect x="591.925" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<text x="596.3125" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">08/24</text>
+<rect x="606.55" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<rect x="621.175" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<text x="625.5625" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">09/07</text>
+<rect x="635.8" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<rect x="650.425" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<text x="654.8125" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">09/21</text>
+<rect x="665.05" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<rect x="679.675" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<text x="684.0625" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">10/05</text>
+<rect x="694.3" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<rect x="708.925" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<text x="713.3125" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">10/19</text>
+<rect x="723.55" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<rect x="738.175" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<text x="742.5625" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">11/02</text>
+<rect x="752.8" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<rect x="767.425" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<text x="771.8125" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">11/16</text>
+<rect x="782.05" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<rect x="796.675" y="669" width="8.775" height="1" rx="0" fill="#39205F" stroke="none"/>
+<text x="801.0625" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">11/30</text>
+<rect x="811.3" y="606.547619047619" width="8.775" height="63.45238095238095" rx="3" fill="url(#weeklyContributionGradient)"/>
+<text x="815.6875" y="601.547619047619" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#E9D5FF">41</text>
+<text x="453" y="706" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#D1D5DB">41 contributions</text>
 <text x="823" y="706" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="end" fill="#D8B4FE">Keep Coding</text>
 <rect x="848" y="540" width="344" height="176" rx="10" fill="#090713" stroke="#7135AA"/>
 <text x="863" y="567" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#D8B4FE">Let&#x27;s Connect</text>

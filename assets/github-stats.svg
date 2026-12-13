@@ -91,7 +91,7 @@ viewBox="0 0 1000 790">
       <text x="105" y="82"
             font-size="34"
             font-weight="bold"
-            fill="#F3E8FF">6</text>
+            fill="#F3E8FF">1</text>
 
     </g>
     
@@ -204,14 +204,14 @@ viewBox="0 0 1000 790">
     <text x="48" y="430"
           font-size="18"
           fill="#F3E8FF">
-          Jupyter Notebook
+          Python
     </text>
 
     <text x="948" y="430"
           text-anchor="end"
           font-size="17"
           fill="#A78BFA">
-          99.1%
+          100.0%
     </text>
 
     <rect x="48" y="440"
@@ -220,114 +220,10 @@ viewBox="0 0 1000 790">
           fill="#211432"/>
 
     <rect x="48" y="440"
-          width="892.09"
-          height="9"
-          rx="4.5"
-          fill="#F37626"/>
-
-    
-
-    <text x="48" y="479"
-          font-size="18"
-          fill="#F3E8FF">
-          Python
-    </text>
-
-    <text x="948" y="479"
-          text-anchor="end"
-          font-size="17"
-          fill="#A78BFA">
-          0.6%
-    </text>
-
-    <rect x="48" y="489"
-          width="900" height="9"
-          rx="4.5"
-          fill="#211432"/>
-
-    <rect x="48" y="489"
-          width="5.57"
+          width="900.00"
           height="9"
           rx="4.5"
           fill="#3776AB"/>
-
-    
-
-    <text x="48" y="528"
-          font-size="18"
-          fill="#F3E8FF">
-          Hack
-    </text>
-
-    <text x="948" y="528"
-          text-anchor="end"
-          font-size="17"
-          fill="#A78BFA">
-          0.1%
-    </text>
-
-    <rect x="48" y="538"
-          width="900" height="9"
-          rx="4.5"
-          fill="#211432"/>
-
-    <rect x="48" y="538"
-          width="1.27"
-          height="9"
-          rx="4.5"
-          fill="#A855F7"/>
-
-    
-
-    <text x="48" y="577"
-          font-size="18"
-          fill="#F3E8FF">
-          PHP
-    </text>
-
-    <text x="948" y="577"
-          text-anchor="end"
-          font-size="17"
-          fill="#A78BFA">
-          0.1%
-    </text>
-
-    <rect x="48" y="587"
-          width="900" height="9"
-          rx="4.5"
-          fill="#211432"/>
-
-    <rect x="48" y="587"
-          width="0.75"
-          height="9"
-          rx="4.5"
-          fill="#777BB4"/>
-
-    
-
-    <text x="48" y="626"
-          font-size="18"
-          fill="#F3E8FF">
-          CSS
-    </text>
-
-    <text x="948" y="626"
-          text-anchor="end"
-          font-size="17"
-          fill="#A78BFA">
-          0.0%
-    </text>
-
-    <rect x="48" y="636"
-          width="900" height="9"
-          rx="4.5"
-          fill="#211432"/>
-
-    <rect x="48" y="636"
-          width="0.31"
-          height="9"
-          rx="4.5"
-          fill="#A855F7"/>
 
     
 

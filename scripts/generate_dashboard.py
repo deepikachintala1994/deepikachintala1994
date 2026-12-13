@@ -915,7 +915,7 @@ def render_contributions():
 
 
 
-def render_connect():
+def render_connect(export_cards=False):
     p = panel("connect", "Let's Connect")
 
     contacts = {
@@ -947,6 +947,8 @@ def render_connect():
 
         x = card_x
         y = p["y"] + 36 + index * 52
+
+        card_start = len(svg)
 
         # Contact card background
         rect(
@@ -1046,6 +1048,43 @@ def render_connect():
             'stroke-linejoin="round"/>'
         )
 
+        # Export independent social card
+        if export_cards:
+            card_content = "\n".join(
+                svg[card_start:]
+            )
+
+            export_width = card_width + 2
+            export_height = card_height + 2
+
+            section = (
+                f'<svg xmlns="http://www.w3.org/2000/svg" '
+                f'width="{export_width}" '
+                f'height="{export_height}" '
+                f'viewBox="{x - 1} {y - 1} '
+                f'{export_width} {export_height}">\n'
+                f'<rect x="{x - 1}" y="{y - 1}" '
+                f'width="{export_width}" '
+                f'height="{export_height}" '
+                f'fill="{C["background"]}"/>\n'
+                f'{card_content}\n'
+                '</svg>'
+            )
+
+            filename = f"social-{name}.svg"
+
+            output = ASSETS / filename
+
+            output.write_text(
+                section,
+                encoding="utf-8"
+            )
+
+            print(
+                f"Social card generated: {filename} "
+                f"({output.stat().st_size} bytes)"
+            )
+
     # Location
     location_x = p["x"] + 20
     location_y = p["y"] + 155
@@ -1069,6 +1108,8 @@ def render_connect():
         12,
         C["text_secondary"]
     )
+
+
 
 
 
@@ -1343,7 +1384,7 @@ def main():
     render_projects(export_cards=True)
     render_statistics()
     render_contributions()
-    render_connect()
+    render_connect(export_cards=True)
     render_footer()
 
     add("</svg>")

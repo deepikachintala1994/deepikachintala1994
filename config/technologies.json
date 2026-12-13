@@ -16,51 +16,59 @@
   },
   "technologies": [
     {
-      "name": "Python",
-      "icon": "python",
-      "color": "#3776AB",
-      "enabled": true
-    },
+  "name": "Python",
+  "icon": "python",
+  "color": "#3776AB",
+  "url": "https://www.python.org/",
+  "enabled": true
+},
     {
       "name": "SQL",
       "icon": "database",
       "color": "#00A8E8",
+      "url": "https://www.iso.org/standard/76583.html",
       "enabled": true
     },
     {
       "name": "Scikit-learn",
       "icon": "scikitlearn",
       "color": "#F7931E",
+      "url": "https://scikit-learn.org/",
       "enabled": true
     },
     {
       "name": "TensorFlow",
       "icon": "tensorflow",
       "color": "#FF6F00",
+      "url": "https://www.tensorflow.org/",
       "enabled": true
     },
     {
       "name": "Tableau",
       "icon": "tableau",
       "color": "#E97627",
+      "url": "https://www.tableau.com/",
       "enabled": true
     },
     {
       "name": "AWS",
       "icon": "aws",
       "color": "#FF9900",
+      "url": "https://aws.amazon.com/",
       "enabled": true
     },
     {
       "name": "PySpark",
       "icon": "apachespark",
       "color": "#E25A1C",
+      "url": "https://spark.apache.org/docs/latest/api/python/",
       "enabled": true
     },
     {
       "name": "Apache Kafka",
       "icon": "apachekafka",
       "color": "#FFFFFF",
+      "url": "https://kafka.apache.org/",
       "enabled": true
     }
   ]

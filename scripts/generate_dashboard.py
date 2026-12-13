@@ -472,18 +472,40 @@ def render_projects(export_cards=False):
             )
 
             card_width = width + 2
-            card_height = 228
+            card_height = 282
+            export_y = y - 55
+
+            heading_content = ""
+
+            if index == 0:
+                heading_start = len(svg)
+
+                text(
+                    x + 4,
+                    export_y + 32,
+                    projects["section"]["title"],
+                    T["section_heading_size"],
+                    C["heading"],
+                    True
+                )
+
+                heading_content = "\n".join(
+                    svg[heading_start:]
+                )
+
+                del svg[heading_start:]
 
             section = (
                 f'<svg xmlns="http://www.w3.org/2000/svg" '
                 f'width="{card_width}" '
                 f'height="{card_height}" '
-                f'viewBox="{x - 1} {y - 1} '
+                f'viewBox="{x - 1} {export_y} '
                 f'{card_width} {card_height}">\n'
-                f'<rect x="{x - 1}" y="{y - 1}" '
+                f'<rect x="{x - 1}" y="{export_y}" '
                 f'width="{card_width}" '
                 f'height="{card_height}" '
                 f'fill="{C["background"]}"/>\n'
+                f'{heading_content}\n'
                 f'{card_content}\n'
                 '</svg>'
             )

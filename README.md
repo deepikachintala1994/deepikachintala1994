@@ -1,7 +1,12 @@
+
 <!-- PREMIUM ML PROFILE HEADER -->
 
 <div align="center">
-  <img src="./assets/profile-header.svg" width="100%" alt="Deepika Chintala" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-header.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/profile-header.svg">
+    <img src="./assets/profile-header.svg" width="100%" alt="Deepika Chintala" />
+  </picture>
 </div>
 
 <!-- CLICKABLE TECHNOLOGY STACK -->
@@ -20,12 +25,15 @@
 <!-- ABOUT ME AND FEATURED PROJECTS -->
 
 <div align="center">
-  <img src="./assets/profile-about.svg" width="28%" alt="About Me and Key Focus Areas" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-about.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/profile-about.svg">
+    <img src="./assets/profile-about.svg" width="28%" alt="About Me and Key Focus Areas" />
+  </picture>
   <img src="./assets/project-ecommerce-recommendation.svg" width="22.5%" alt="E-commerce Recommendation System" />
   <img src="./assets/project-healthcare-disease-prediction.svg" width="22.5%" alt="Healthcare Chronic Disease Prediction" />
   <img src="./assets/project-ev-autonomous-driving.svg" width="22.5%" alt="EV Autonomous Driving" />
 </div>
-
 
 <!-- DYNAMIC GITHUB STATISTICS -->
 

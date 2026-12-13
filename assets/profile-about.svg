@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="332" height="282" viewBox="7 249 332 282">
+<rect x="7" y="249" width="332" height="282" rx="0" fill="#05030A" stroke="none"/>
+<rect x="8" y="250" width="330" height="280" rx="10" fill="#090713" stroke="#7135AA"/>
+<text x="23" y="277" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#D8B4FE">About Me</text>
+<text x="23" y="298" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#D1D5DB">Experienced Machine Learning Engineer</text>
+<text x="23" y="312" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#D1D5DB">with 10 years in the IT industry,</text>
+<text x="23" y="326" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#D1D5DB">specializing in Python, Machine Learning,</text>
+<text x="23" y="340" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#D1D5DB">AWS, and data-driven engineering. Focused</text>
+<text x="23" y="354" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#D1D5DB">on building scalable ML solutions,</text>
+<text x="23" y="368" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#D1D5DB">intelligent automation, end-to-end ML</text>
+<text x="23" y="382" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#D1D5DB">pipelines, and production-ready model</text>
+<text x="23" y="396" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#D1D5DB">deployments.</text>
+<line x1="23" y1="405" x2="323" y2="405" stroke="#7135AA"/>
+<text x="23" y="426" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#D8B4FE">Key Focus Areas</text>
+<circle cx="28" cy="441" r="5" fill="#A855F7"/>
+<text x="40" y="445" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#F5F3FF">Machine Learning &amp; Deep Learning</text>
+<circle cx="28" cy="458" r="5" fill="#A855F7"/>
+<text x="40" y="462" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#F5F3FF">Data Science &amp; Predictive Analytics</text>
+<circle cx="28" cy="475" r="5" fill="#A855F7"/>
+<text x="40" y="479" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#F5F3FF">MLOps &amp; Model Deployment</text>
+<circle cx="28" cy="492" r="5" fill="#A855F7"/>
+<text x="40" y="496" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#F5F3FF">Python &amp; SQL</text>
+<circle cx="28" cy="509" r="5" fill="#A855F7"/>
+<text x="40" y="513" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#F5F3FF">AWS Cloud &amp; ML Pipelines</text>
+</svg>

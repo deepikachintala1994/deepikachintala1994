@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1186" height="48" viewBox="7 725 1186 48">
+<rect x="7" y="725" width="1186" height="48" rx="0" fill="#05030A" stroke="none"/>
+<rect x="8" y="726" width="1184" height="46" rx="8" fill="#05030A" stroke="none"/>
+<path d="M8 746.0 Q150 722.0 300 746.0 T600 746.0 T900 746.0 T1192 746.0" fill="none" stroke="#7C3AED" stroke-width="0.65" opacity="0.65"/>
+<path d="M8 747.2 Q150 723.2 300 747.2 T600 747.2 T900 747.2 T1192 747.2" fill="none" stroke="#9333EA" stroke-width="0.65" opacity="0.65"/>
+<path d="M8 748.4 Q150 724.4 300 748.4 T600 748.4 T900 748.4 T1192 748.4" fill="none" stroke="#A855F7" stroke-width="0.65" opacity="0.65"/>
+<path d="M8 749.6 Q150 725.6 300 749.6 T600 749.6 T900 749.6 T1192 749.6" fill="none" stroke="#D946EF" stroke-width="0.65" opacity="0.65"/>
+<path d="M8 750.8 Q150 726.8 300 750.8 T600 750.8 T900 750.8 T1192 750.8" fill="none" stroke="#2563EB" stroke-width="0.65" opacity="0.65"/>
+<path d="M8 752.0 Q150 728.0 300 752.0 T600 752.0 T900 752.0 T1192 752.0" fill="none" stroke="#7C3AED" stroke-width="0.65" opacity="0.65"/>
+<path d="M8 753.2 Q150 729.2 300 753.2 T600 753.2 T900 753.2 T1192 753.2" fill="none" stroke="#9333EA" stroke-width="0.65" opacity="0.65"/>
+<path d="M8 754.4 Q150 730.4 300 754.4 T600 754.4 T900 754.4 T1192 754.4" fill="none" stroke="#A855F7" stroke-width="0.65" opacity="0.65"/>
+<path d="M8 755.6 Q150 731.6 300 755.6 T600 755.6 T900 755.6 T1192 755.6" fill="none" stroke="#D946EF" stroke-width="0.65" opacity="0.65"/>
+<path d="M8 756.8 Q150 732.8 300 756.8 T600 756.8 T900 756.8 T1192 756.8" fill="none" stroke="#2563EB" stroke-width="0.65" opacity="0.65"/>
+<path d="M8 758.0 Q150 734.0 300 758.0 T600 758.0 T900 758.0 T1192 758.0" fill="none" stroke="#7C3AED" stroke-width="0.65" opacity="0.65"/>
+<path d="M8 759.2 Q150 735.2 300 759.2 T600 759.2 T900 759.2 T1192 759.2" fill="none" stroke="#9333EA" stroke-width="0.65" opacity="0.65"/>
+<rect x="380" y="736" width="440" height="26" rx="8" fill="#05030A" stroke="none"/>
+<text x="600.0" y="754" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#D8B4FE">Machine Learning • Data Science • MLOps</text>
+</svg>

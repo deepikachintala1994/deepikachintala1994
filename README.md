@@ -30,7 +30,9 @@
     <source media="(prefers-color-scheme: light)" srcset="./assets/profile-about.svg">
     <img src="./assets/profile-about.svg" width="28%" alt="About Me and Key Focus Areas" />
   </picture>
-  <img src="./assets/project-ecommerce-recommendation.svg" width="22.5%" alt="E-commerce Recommendation System" />
+  
+<a href="https://github.com/deepikachintala1994/ecommerce-recommendation-system"><img src="./assets/project-ecommerce-recommendation.svg" width="22.5%" alt="E-commerce Recommendation System" /></a>
+
   <img src="./assets/project-healthcare-disease-prediction.svg" width="22.5%" alt="Healthcare Chronic Disease Prediction" />
   <img src="./assets/project-ev-autonomous-driving.svg" width="22.5%" alt="EV Autonomous Driving" />
 </div>

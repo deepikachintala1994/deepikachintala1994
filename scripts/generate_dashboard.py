@@ -1075,7 +1075,62 @@ def render_footer():
         C["heading"],
         True, "middle"
     )
+def export_svg_section(filename, x, y, width, height):
+    output = ASSETS / filename
 
+    content = "\n".join(svg[1:-1])
+
+    section = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" '
+        f'width="{width}" height="{height}" '
+        f'viewBox="{x} {y} {width} {height}">\n'
+        f'{content}\n'
+        '</svg>'
+    )
+
+    output.write_text(
+        section,
+        encoding="utf-8"
+    )
+def export_technology_cards():
+    cfg = technologies["display"]
+
+    items = [
+        item for item in technologies["technologies"]
+        if item["enabled"]
+    ]
+
+    if not items or not cfg["enabled"]:
+        return
+
+    p = L["header"]
+
+    gap = cfg["badge_gap"]
+    available = p["width"] - 24
+
+    width = (
+        available - gap * (len(items) - 1)
+    ) / len(items)
+
+    height = cfg["badge_height"]
+    y = p["y"] + p["height"] - 54
+
+    for index, item in enumerate(items):
+
+        x = p["x"] + 12 + index * (width + gap)
+
+        filename = (
+            item["name"].lower().replace(" ", "-")
+            + ".svg"
+        )
+
+        export_svg_section(
+            filename,
+            x - 1,
+            y - 1,
+            width + 2,
+            height + 2
+        )
 
 def main():
     add(
@@ -1106,7 +1161,7 @@ def main():
         "\n".join(svg),
         encoding="utf-8"
     )
-
+    export_technology_cards()
     print(f"Dashboard generated: {output}")
 
 

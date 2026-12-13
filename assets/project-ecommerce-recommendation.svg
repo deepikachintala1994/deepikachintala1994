@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="268.0" height="228" viewBox="360.0 289 268.0 228">
-<rect x="360.0" y="289" width="268.0" height="228" fill="#05030A"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="268.0" height="282" viewBox="360.0 235 268.0 282">
+<rect x="360.0" y="235" width="268.0" height="282" fill="#05030A"/>
+<text x="365.0" y="267" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#D8B4FE">Featured Projects</text>
 <rect x="361.0" y="290" width="266.0" height="226" rx="8" fill="#0E0B1B" stroke="#7135AA"/>
 <rect x="373.0" y="302" width="30" height="30" rx="6" fill="#131B3D" stroke="#00BFFF"/>
 <g transform="translate(377 306) scale(0.916667)"><title>ecommerce</title>

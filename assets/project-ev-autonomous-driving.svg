@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="268.0" height="228" viewBox="912.0 289 268.0 228">
-<rect x="912.0" y="289" width="268.0" height="228" fill="#05030A"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="268.0" height="282" viewBox="912.0 235 268.0 282">
+<rect x="912.0" y="235" width="268.0" height="282" fill="#05030A"/>
+
 <rect x="913.0" y="290" width="266.0" height="226" rx="8" fill="#0E0B1B" stroke="#7135AA"/>
 <rect x="925.0" y="302" width="30" height="30" rx="6" fill="#131B3D" stroke="#38BDF8"/>
 <g transform="translate(929 306) scale(0.916667)"><title>autonomous-driving</title>

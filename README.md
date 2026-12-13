@@ -30,8 +30,16 @@
 <!-- DYNAMIC GITHUB STATISTICS -->
 
 <div align="center">
-  <img src="./assets/profile-statistics.svg" width="40%" alt="GitHub Statistics" />
-  <img src="./assets/profile-contributions.svg" width="38.1%" alt="Contribution Activity" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-statistics.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/profile-statistics.svg">
+    <img src="./assets/profile-statistics.svg" width="40%" alt="GitHub Statistics" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-contributions.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/profile-contributions.svg">
+    <img src="./assets/profile-contributions.svg" width="38.1%" alt="Contribution Activity" />
+  </picture>
 </div>
 
 <!-- CLICKABLE PROFESSIONAL CONTACTS -->
@@ -44,5 +52,9 @@
 <!-- PREMIUM FOOTER -->
 
 <div align="center">
-  <img src="./assets/profile-footer.svg" width="100%" alt="Machine Learning | Data Science | MLOps" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footer.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/profile-footer.svg">
+    <img src="./assets/profile-footer.svg" width="100%" alt="Machine Learning | Data Science | MLOps" />
+  </picture>
 </div>

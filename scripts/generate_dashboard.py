@@ -677,11 +677,14 @@ def render_contributions():
     chart_height = 65
     baseline = chart_y + chart_height
 
+    display_weeks = int(metrics["contributions"].get("display_weeks", 12))
+    display_weeks = max(1, min(display_weeks, 53))
+
     # Subtitle
     text(
         p["x"] + 15,
         p["y"] + 43,
-        "Weekly activity | Last 12 weeks",
+        f"Weekly activity | Last {display_weeks} weeks",
         11,
         C["text_muted"]
     )
@@ -712,7 +715,7 @@ def render_contributions():
             item["count"]
         )
 
-    # Identify the latest 12 calendar weeks
+    # Identify the configured number of calendar weeks
     latest = date.fromisoformat(days[-1]["date"])
 
     current_week = latest - timedelta(
@@ -720,8 +723,8 @@ def render_contributions():
     )
 
     weeks = [
-        current_week - timedelta(weeks=11 - index)
-        for index in range(12)
+        current_week - timedelta(weeks=display_weeks - 1 - index)
+        for index in range(display_weeks)
     ]
 
     values = [
@@ -776,7 +779,7 @@ def render_contributions():
         '</defs>'
     )
 
-    slot_width = chart_width / 12
+    slot_width = chart_width / display_weeks
     bar_width = slot_width * 0.60
 
     # Draw weekly contribution bars
@@ -829,17 +832,20 @@ def render_contributions():
             )
 
         # Week starting date
-        text(
-            x + bar_width / 2,
-            baseline + 14,
-            week.strftime("%m/%d"),
-            8,
-            C["text_muted"],
-            False,
-            "middle"
-        )
+        label_interval = max(1, ceil(display_weeks / 12))
 
-    # Total contributions during the last 12 weeks
+        if index % label_interval == 0:
+            text(
+                x + bar_width / 2,
+                baseline + 14,
+                week.strftime("%m/%d"),
+                8,
+                C["text_muted"],
+                False,
+                "middle"
+            )
+
+    # Total contributions during the configured display period
     total = sum(values)
 
     text(

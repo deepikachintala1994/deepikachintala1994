@@ -361,7 +361,7 @@ def render_about():
             T["focus_area_size"]
         )
 
-def render_projects():
+def render_projects(export_cards=False):
     p = panel(
         "featured_projects",
         projects["section"]["title"]
@@ -384,6 +384,8 @@ def render_projects():
     for index, item in enumerate(items):
         x = p["x"] + 13 + index * (width + gap)
         y = p["y"] + 40
+
+        card_start = len(svg)
 
         rect(
             x, y, width, 226,
@@ -463,6 +465,45 @@ def render_projects():
             T["project_status_size"],
             status_color
         )
+
+        if export_cards:
+            card_content = "\n".join(
+                svg[card_start:]
+            )
+
+            card_width = width + 2
+            card_height = 228
+
+            section = (
+                f'<svg xmlns="http://www.w3.org/2000/svg" '
+                f'width="{card_width}" '
+                f'height="{card_height}" '
+                f'viewBox="{x - 1} {y - 1} '
+                f'{card_width} {card_height}">\n'
+                f'<rect x="{x - 1}" y="{y - 1}" '
+                f'width="{card_width}" '
+                f'height="{card_height}" '
+                f'fill="{C["background"]}"/>\n'
+                f'{card_content}\n'
+                '</svg>'
+            )
+
+            filename = f'project-{item["id"]}.svg'
+
+            output = ASSETS / filename
+
+            output.write_text(
+                section,
+                encoding="utf-8"
+            )
+
+            print(
+                f"Project card generated: {filename} "
+                f"({output.stat().st_size} bytes)"
+            )
+
+
+
 
 
 
@@ -1299,7 +1340,7 @@ def main():
 
     render_header()
     render_about()
-    render_projects()
+    render_projects(export_cards=True)
     render_statistics()
     render_contributions()
     render_connect()

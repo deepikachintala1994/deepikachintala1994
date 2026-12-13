@@ -476,7 +476,7 @@ def render_statistics():
     # Statistics cards
     stat_items = [
         ("Repositories", "repositories", "repository"),
-        ("Commits", "commits", "commit"),
+        ("Commits (1Y)", "commits", "commit"),
         ("Stars", "stars", "star"),
         ("Forks", "forks", "fork")
     ]

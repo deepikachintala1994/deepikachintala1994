@@ -1,37 +1,47 @@
-
-<!-- PREMIUM MACHINE LEARNING PROFILE DASHBOARD -->
+<!-- PREMIUM ML PROFILE HEADER -->
 
 <div align="center">
-
-  <img
-    src="./assets/dashboard-preview.svg"
-    width="100%"
-    alt="Deepika Chintala | Machine Learning Engineer | Data Scientist | MLOps Engineer"
-  />
-
+  <img src="./assets/profile-header.svg" width="100%" alt="Deepika Chintala" />
 </div>
 
-<!-- ANIMATED PROFESSIONAL TAGLINE -->
+<!-- CLICKABLE TECHNOLOGY STACK -->
 
 <div align="center">
-
-  <img
-    src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=16&duration=3000&pause=1000&color=900020&center=true&vCenter=true&width=650&height=35&lines=Machine+Learning+Engineering;Data+Science+%26+Predictive+Analytics;MLOps+%26+Model+Deployment;Python+%7C+SQL+%7C+AWS;Building+End-to-End+ML+Pipelines"
-    alt="Professional typing animation"
-  />
-
+  <a href="https://www.python.org/"><img src="./assets/python.svg" width="11.8%" alt="Python" /></a>
+  <a href="https://www.iso.org/standard/76583.html"><img src="./assets/sql.svg" width="11.8%" alt="SQL" /></a>
+  <a href="https://scikit-learn.org/"><img src="./assets/scikit-learn.svg" width="11.8%" alt="Scikit-learn" /></a>
+  <a href="https://www.tensorflow.org/"><img src="./assets/tensorflow.svg" width="11.8%" alt="TensorFlow" /></a>
+  <a href="https://www.tableau.com/"><img src="./assets/tableau.svg" width="11.8%" alt="Tableau" /></a>
+  <a href="https://aws.amazon.com/"><img src="./assets/aws.svg" width="11.8%" alt="AWS" /></a>
+  <a href="https://spark.apache.org/docs/latest/api/python/"><img src="./assets/pyspark.svg" width="11.8%" alt="PySpark" /></a>
+  <a href="https://kafka.apache.org/"><img src="./assets/apache-kafka.svg" width="11.8%" alt="Apache Kafka" /></a>
 </div>
 
-<!-- CLICKABLE PROFESSIONAL SOCIAL LINKS -->
+<!-- ABOUT ME AND FEATURED PROJECTS -->
 
 <div align="center">
+  <img src="./assets/profile-about.svg" width="28%" alt="About Me and Key Focus Areas" />
+  <img src="./assets/project-ecommerce-recommendation.svg" width="22.5%" alt="E-commerce Recommendation System" />
+  <img src="./assets/project-healthcare-disease-prediction.svg" width="22.5%" alt="Healthcare Chronic Disease Prediction" />
+  <img src="./assets/project-ev-autonomous-driving.svg" width="22.5%" alt="EV Autonomous Driving" />
+</div>
 
-  <a href="https://www.linkedin.com/in/deepikachintala/">
-    <img src="https://img.shields.io/badge/LinkedIn-Professional%20Network-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
+<!-- DYNAMIC GITHUB STATISTICS -->
 
-  <a href="https://github.com/deepikachintala1994?tab=repositories">
-    <img src="https://img.shields.io/badge/GitHub-Repositories-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  </a>
+<div align="center">
+  <img src="./assets/profile-statistics.svg" width="50%" alt="GitHub Statistics" />
+  <img src="./assets/profile-contributions.svg" width="47.6%" alt="Contribution Activity" />
+</div>
 
+<!-- CLICKABLE PROFESSIONAL CONTACTS -->
+
+<div align="center">
+  <a href="https://www.linkedin.com/in/deepikachintala/"><img src="./assets/social-linkedin.svg" width="27%" alt="LinkedIn" /></a>
+  <a href="https://github.com/deepikachintala1994?tab=repositories"><img src="./assets/social-github.svg" width="27%" alt="GitHub Repositories" /></a>
+</div>
+
+<!-- PREMIUM FOOTER -->
+
+<div align="center">
+  <img src="./assets/profile-footer.svg" width="100%" alt="Machine Learning | Data Science | MLOps" />
 </div>

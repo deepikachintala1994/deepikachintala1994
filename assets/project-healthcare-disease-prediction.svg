@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="268.0" height="228" viewBox="636.0 289 268.0 228">
+<rect x="636.0" y="289" width="268.0" height="228" fill="#05030A"/>
+<rect x="637.0" y="290" width="266.0" height="226" rx="8" fill="#0E0B1B" stroke="#7135AA"/>
+<rect x="649.0" y="302" width="30" height="30" rx="6" fill="#131B3D" stroke="#D946EF"/>
+<g transform="translate(653 306) scale(0.916667)"><title>healthcare</title>
+        <path d="M12 21L3 12C-3 5 7-2 12 5
+                 C17-2 27 5 21 12Z"
+          fill="none" stroke="#E879F9"
+          stroke-width="1.8"/>
+        <path d="M2 12h5l2-4 4 8 2-4h7"
+          fill="none" stroke="#E879F9"
+          stroke-width="1.5"
+          stroke-linejoin="round"/>
+    </g>
+<text x="649.0" y="351" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#F5F3FF">Healthcare Chronic Disease</text>
+<text x="649.0" y="368" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#F5F3FF">Prediction</text>
+<text x="649.0" y="407" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#D1D5DB">Predicting chronic disease</text>
+<text x="649.0" y="423" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#D1D5DB">risk using clinical data.</text>
+<text x="649.0" y="460" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#D8B4FE">Python · XGBoost · Logistic</text>
+<text x="649.0" y="474" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#D8B4FE">Regression · Apache Kafka · Airflow</text>
+<text x="649.0" y="488" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#D8B4FE">DAGs</text>
+<circle cx="653.0" cy="500" r="4" fill="#FBBF24"/>
+<text x="664.0" y="504" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#FBBF24">Planned</text>
+</svg>

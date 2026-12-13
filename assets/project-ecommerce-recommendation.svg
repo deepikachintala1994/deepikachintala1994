@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="268.0" height="228" viewBox="360.0 289 268.0 228">
+<rect x="360.0" y="289" width="268.0" height="228" fill="#05030A"/>
+<rect x="361.0" y="290" width="266.0" height="226" rx="8" fill="#0E0B1B" stroke="#7135AA"/>
+<rect x="373.0" y="302" width="30" height="30" rx="6" fill="#131B3D" stroke="#00BFFF"/>
+<g transform="translate(377 306) scale(0.916667)"><title>ecommerce</title>
+        <g fill="none" stroke="#38BDF8"
+          stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M2 3h3l3 13h12l3-10H6"/>
+          <circle cx="10" cy="21" r="1.5"/>
+          <circle cx="19" cy="21" r="1.5"/>
+          <path d="M11 10h7M14.5 7v6"/>
+        </g>
+    </g>
+<text x="373.0" y="351" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#F5F3FF">E-commerce Recommendation</text>
+<text x="373.0" y="368" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#F5F3FF">System</text>
+<text x="373.0" y="407" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#D1D5DB">Personalized product</text>
+<text x="373.0" y="423" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#D1D5DB">recommendations using Machine</text>
+<text x="373.0" y="439" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#D1D5DB">Learning.</text>
+<text x="373.0" y="460" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#D8B4FE">Python · Scikit-learn · PySpark ·</text>
+<text x="373.0" y="474" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#D8B4FE">Apache Kafka</text>
+<circle cx="377.0" cy="500" r="4" fill="#FBBF24"/>
+<text x="388.0" y="504" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#FBBF24">Planned</text>
+</svg>

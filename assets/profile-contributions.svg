@@ -13,30 +13,30 @@
 <text x="465" y="608.0" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#B4A9C4">72</text>
 <defs><linearGradient id="weeklyContributionGradient" x1="0%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#5521A0"/><stop offset="100%" stop-color="#C084FC"/></linearGradient></defs>
 <rect x="477.85" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="486.625" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">09/21</text>
+<text x="486.625" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">09/28</text>
 <rect x="507.1" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="515.875" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">09/28</text>
+<text x="515.875" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">10/05</text>
 <rect x="536.35" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="545.125" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">10/05</text>
+<text x="545.125" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">10/12</text>
 <rect x="565.6" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="574.375" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">10/12</text>
+<text x="574.375" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">10/19</text>
 <rect x="594.85" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="603.625" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">10/19</text>
+<text x="603.625" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">10/26</text>
 <rect x="624.1" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="632.875" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">10/26</text>
+<text x="632.875" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">11/02</text>
 <rect x="653.35" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="662.125" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">11/02</text>
+<text x="662.125" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">11/09</text>
 <rect x="682.6" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="691.375" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">11/09</text>
+<text x="691.375" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">11/16</text>
 <rect x="711.85" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="720.625" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">11/16</text>
+<text x="720.625" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">11/23</text>
 <rect x="741.1" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="749.875" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">11/23</text>
-<rect x="770.35" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
-<text x="779.125" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">11/30</text>
-<rect x="799.6" y="606.8055555555555" width="17.55" height="63.19444444444444" rx="3" fill="url(#weeklyContributionGradient)"/>
-<text x="808.375" y="601.8055555555555" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#E9D5FF">70</text>
-<text x="808.375" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">12/07</text>
+<text x="749.875" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">11/30</text>
+<rect x="770.35" y="606.8055555555555" width="17.55" height="63.19444444444444" rx="3" fill="url(#weeklyContributionGradient)"/>
+<text x="779.125" y="601.8055555555555" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#E9D5FF">70</text>
+<text x="779.125" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">12/07</text>
+<rect x="799.6" y="669" width="17.55" height="1" rx="0" fill="#39205F" stroke="none"/>
+<text x="808.375" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">12/14</text>
 <text x="453" y="706" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#D1D5DB">70 contributions</text>
 <text x="823" y="706" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="end" fill="#D8B4FE">Keep Coding</text>
 </svg>

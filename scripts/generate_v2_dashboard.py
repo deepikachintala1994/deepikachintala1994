@@ -225,6 +225,35 @@ def contributions(frame, data, metric_cfg):
         d.text((round(mid),795),day.strftime("%m/%d"),font=font(9),fill=MUTED,anchor="mt")
     d.text((782,816),f"{weeks}-week total: {sum(values):,} contributions  ·  Automatically refreshed",font=font(10),fill=MUTED,anchor="ls")
 
+# V2.1: contact cards and footer only. The approved master artwork and
+# every other crop remain unchanged; the workflow regenerates these too.
+def social_card(name):
+    linkedin = name == "v2-social-linkedin.png"
+    accent = "#75C8FA" if linkedin else "#CAA5F4"
+    im = Image.new("RGB", (765, 62), BACK)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((2, 3, 762, 58), radius=9, fill=PANEL, outline="#50376F", width=2)
+    d.rounded_rectangle((14, 12, 51, 49), radius=8, fill="#151C33" if linkedin else "#21172F", outline=accent, width=1)
+    if linkedin:
+        d.text((32, 31), "in", font=font(22, True), fill=accent, anchor="mm")
+    else:
+        d.text((32, 31), "</>", font=font(14, True, True), fill=accent, anchor="mm")
+    d.text((66, 12), "LinkedIn" if linkedin else "GitHub", font=font(22, True), fill=PRIMARY, anchor="lt")
+    d.text((66, 37), "Professional Network" if linkedin else "Projects & Repositories", font=font(13), fill=MUTED, anchor="lt")
+    d.rounded_rectangle((705, 15, 749, 47), radius=7, outline="#3E2C55", fill="#1B172C")
+    d.line((721, 36, 733, 24), fill=accent, width=2)
+    d.line((725, 24, 733, 24, 733, 32), fill=accent, width=2)
+    return im
+
+def motion_footer(source):
+    # Retain the original waveform, now inset in a dark finished border.
+    im = Image.new("RGB", (1537, 26), BACK)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((2, 2, 1534, 23), radius=8, fill=PANEL, outline="#35254E", width=1)
+    wave = source.resize((1512, 11), Image.Resampling.LANCZOS)
+    im.paste(wave, (12, 7))
+    return im
+
 def save_animation(name, frames, times):
     frames[0].save(ASSETS/name,save_all=True,append_images=frames[1:],duration=times,loop=0,disposal=1,optimize=True)
 
@@ -242,7 +271,7 @@ def main(preview=None):
     about(static,about_cfg); statistics(static,metrics); contributions(static,metrics,metrics_cfg)
     for name,box in REGIONS.items():
         if name.endswith(".png"):
-            static.crop(box).save(ASSETS/name,optimize=True)
+            (social_card(name) if name.startswith("v2-social-") else static.crop(box)).save(ASSETS/name,optimize=True)
     anim_names=[name for name in REGIONS if name.endswith(".gif")]
     digest=hashlib.sha256()
     for path in (MASTER_GIF, Path(__file__), CONFIG/"profile.json", CONFIG/"projects.json"):
@@ -262,16 +291,35 @@ def main(preview=None):
                 for idx,key in enumerate(IDS):
                     project(rgb,idx,project_map[key],project_cfg["section"],project_cfg["status_colors"])
                 for n in anim_names:
-                    outputs[n].append(rgb.crop(REGIONS[n]))
+                    crop = rgb.crop(REGIONS[n])
+                    outputs[n].append(motion_footer(crop) if n == "v2-profile-footer.gif" else crop)
         for name,frames in outputs.items():
             save_animation(name,frames,times)
         STATE.write_text(json.dumps({"fingerprint":fingerprint},indent=2)+"\n",encoding="utf-8")
     if preview:
-        # A local, full-width proof using the exact assets that the README references.
-        for n,box in REGIONS.items():
-            with Image.open(ASSETS/n) as visual:
-                static.paste(visual.convert("RGB"),(box[0],box[1]))
-        static.save(preview)
+        # A light-mode proof of the snug README rows; GitHub may add line spacing.
+        rows = [list(REGIONS)[:1], list(REGIONS)[1:9], list(REGIONS)[9:13],
+                list(REGIONS)[13:15], list(REGIONS)[15:17], list(REGIONS)[17:]]
+        board_width = 1537
+        composed = []
+        for names in rows:
+            images = [Image.open(ASSETS/n).convert("RGB") for n in names]
+            total_width = sum(im.width for im in images)
+            resized = [im.resize((round(im.width*board_width/total_width),
+                       round(im.height*board_width/total_width)), Image.Resampling.LANCZOS)
+                       for im in images]
+            row = Image.new("RGB", (board_width, max(im.height for im in resized)), BACK)
+            x=0
+            for im in resized:
+                row.paste(im, (x, 0))
+                x += im.width
+            composed.append(row)
+        proof = Image.new("RGB", (board_width+48, sum(im.height for im in composed)+48), "#FFFFFF")
+        y=24
+        for row in composed:
+            proof.paste(row,(24,y))
+            y+=row.height
+        proof.save(preview)
     print(f"Generated {len(REGIONS)} approved V2 sections; live metric commits: {metrics.get('stats',{}).get('commits')}")
 
 if __name__ == "__main__":

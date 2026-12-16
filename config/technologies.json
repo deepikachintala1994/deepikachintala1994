@@ -26,7 +26,7 @@
       "name": "SQL",
       "icon": "database",
       "color": "#00A8E8",
-      "url": "https://www.iso.org/standard/76583.html",
+      "url": "https://www.postgresql.org/docs/current/sql.html",
       "enabled": true
     },
     {

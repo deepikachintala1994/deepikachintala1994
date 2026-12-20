@@ -223,7 +223,7 @@
         </g>
     </g>
 <text x="145.10000000000002" y="599" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" fill="#B4A9C4">Commits (1Y)</text>
-<text x="128.10000000000002" y="625" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#F5F3FF">90</text>
+<text x="128.10000000000002" y="625" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#F5F3FF">91</text>
 <rect x="22.0" y="645" width="88.10000000000001" height="58" rx="7" fill="#0E0B1B" stroke="#7135AA"/>
 <g transform="translate(30 654) scale(0.583333)"><title>star</title>
         <path d="M12 2l3 7 8 1-6 5 2 7
@@ -250,11 +250,23 @@
 <line x1="222.20000000000002" y1="580" x2="222.20000000000002" y2="701" stroke="#7135AA"/>
 <text x="325.1" y="583" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#D8B4FE">Most Used Languages</text>
 <circle cx="325.1" cy="623" r="26" fill="none" stroke="#7135AA" stroke-width="9"/>
-<circle cx="325.1" cy="623" r="26" fill="none" stroke="#E34F26" stroke-width="9" stroke-dasharray="163.36281798666926 163.36281798666926" stroke-dashoffset="0" transform="rotate(-90 325.1 623)"/>
-<text x="325.1" y="627" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#F5F3FF">100.0%</text>
+<circle cx="325.1" cy="623" r="26" fill="none" stroke="#E34F26" stroke-width="9" stroke-dasharray="162.65710009884077 163.36281798666926" stroke-dashoffset="0" transform="rotate(-90 325.1 623)"/>
+<circle cx="325.1" cy="623" r="26" fill="none" stroke="#3776AB" stroke-width="9" stroke-dasharray="0.5252253303997699 163.36281798666926" stroke-dashoffset="-162.65710009884077" transform="rotate(-90 325.1 623)"/>
+<circle cx="325.1" cy="623" r="26" fill="none" stroke="#89E051" stroke-width="9" stroke-dasharray="0.09327928617908314 163.36281798666926" stroke-dashoffset="-163.18232542924054" transform="rotate(-90 325.1 623)"/>
+<circle cx="325.1" cy="623" r="26" fill="none" stroke="#A1A1AA" stroke-width="9" stroke-dasharray="0.08721327124964583 163.36281798666926" stroke-dashoffset="-163.27560471541963" transform="rotate(-90 325.1 623)"/>
+<text x="325.1" y="627" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#F5F3FF">99.6%</text>
 <circle cx="235.20000000000002" cy="661" r="3" fill="#E34F26"/>
 <text x="243.20000000000002" y="664" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" fill="#D1D5DB">HTML</text>
-<text x="416" y="664" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="end" fill="#F5F3FF">100.0%</text>
+<text x="416" y="664" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="end" fill="#F5F3FF">99.6%</text>
+<circle cx="235.20000000000002" cy="673" r="3" fill="#3776AB"/>
+<text x="243.20000000000002" y="676" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" fill="#D1D5DB">Python</text>
+<text x="416" y="676" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="end" fill="#F5F3FF">0.3%</text>
+<circle cx="235.20000000000002" cy="685" r="3" fill="#89E051"/>
+<text x="243.20000000000002" y="688" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" fill="#D1D5DB">Shell</text>
+<text x="416" y="688" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="end" fill="#F5F3FF">0.1%</text>
+<circle cx="235.20000000000002" cy="697" r="3" fill="#A1A1AA"/>
+<text x="243.20000000000002" y="700" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" fill="#D1D5DB">Others</text>
+<text x="416" y="700" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="end" fill="#F5F3FF">0.1%</text>
 <rect x="438" y="540" width="400" height="176" rx="10" fill="#090713" stroke="#7135AA"/>
 <text x="453" y="567" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#D8B4FE">Contribution Activity</text>
 <text x="453" y="583" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" fill="#B4A9C4">Weekly activity | Last 12 weeks</text>
@@ -290,10 +302,10 @@
 <rect x="770.35" y="606.8055555555555" width="17.55" height="63.19444444444444" rx="3" fill="url(#weeklyContributionGradient)"/>
 <text x="779.125" y="601.8055555555555" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#E9D5FF">70</text>
 <text x="779.125" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">12/07</text>
-<rect x="799.6" y="641.1111111111111" width="17.55" height="28.888888888888886" rx="3" fill="url(#weeklyContributionGradient)"/>
-<text x="808.375" y="636.1111111111111" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#E9D5FF">32</text>
+<rect x="799.6" y="640.2083333333334" width="17.55" height="29.791666666666664" rx="3" fill="url(#weeklyContributionGradient)"/>
+<text x="808.375" y="635.2083333333334" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#E9D5FF">33</text>
 <text x="808.375" y="684" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" fill="#B4A9C4">12/14</text>
-<text x="453" y="706" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#D1D5DB">102 contributions</text>
+<text x="453" y="706" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#D1D5DB">103 contributions</text>
 <text x="823" y="706" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="end" fill="#D8B4FE">Keep Coding</text>
 <rect x="848" y="540" width="344" height="176" rx="10" fill="#090713" stroke="#7135AA"/>
 <text x="863" y="567" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#D8B4FE">Let&#x27;s Connect</text>

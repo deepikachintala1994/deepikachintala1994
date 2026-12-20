@@ -211,7 +211,7 @@ viewBox="0 0 1000 790">
           text-anchor="end"
           font-size="17"
           fill="#A78BFA">
-          94.7%
+          94.3%
     </text>
 
     <rect x="48" y="440"
@@ -220,7 +220,7 @@ viewBox="0 0 1000 790">
           fill="#211432"/>
 
     <rect x="48" y="440"
-          width="852.07"
+          width="848.59"
           height="9"
           rx="4.5"
           fill="#E34F26"/>
@@ -237,7 +237,7 @@ viewBox="0 0 1000 790">
           text-anchor="end"
           font-size="17"
           fill="#A78BFA">
-          5.3%
+          5.6%
     </text>
 
     <rect x="48" y="489"
@@ -246,10 +246,88 @@ viewBox="0 0 1000 790">
           fill="#211432"/>
 
     <rect x="48" y="489"
-          width="47.93"
+          width="50.47"
           height="9"
           rx="4.5"
           fill="#3776AB"/>
+
+    
+
+    <text x="48" y="528"
+          font-size="18"
+          fill="#F3E8FF">
+          Shell
+    </text>
+
+    <text x="948" y="528"
+          text-anchor="end"
+          font-size="17"
+          fill="#A78BFA">
+          0.1%
+    </text>
+
+    <rect x="48" y="538"
+          width="900" height="9"
+          rx="4.5"
+          fill="#211432"/>
+
+    <rect x="48" y="538"
+          width="0.49"
+          height="9"
+          rx="4.5"
+          fill="#89E051"/>
+
+    
+
+    <text x="48" y="577"
+          font-size="18"
+          fill="#F3E8FF">
+          Dockerfile
+    </text>
+
+    <text x="948" y="577"
+          text-anchor="end"
+          font-size="17"
+          fill="#A78BFA">
+          0.0%
+    </text>
+
+    <rect x="48" y="587"
+          width="900" height="9"
+          rx="4.5"
+          fill="#211432"/>
+
+    <rect x="48" y="587"
+          width="0.28"
+          height="9"
+          rx="4.5"
+          fill="#A855F7"/>
+
+    
+
+    <text x="48" y="626"
+          font-size="18"
+          fill="#F3E8FF">
+          Makefile
+    </text>
+
+    <text x="948" y="626"
+          text-anchor="end"
+          font-size="17"
+          fill="#A78BFA">
+          0.0%
+    </text>
+
+    <rect x="48" y="636"
+          width="900" height="9"
+          rx="4.5"
+          fill="#211432"/>
+
+    <rect x="48" y="636"
+          width="0.17"
+          height="9"
+          rx="4.5"
+          fill="#A855F7"/>
 
     
 

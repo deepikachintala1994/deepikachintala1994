@@ -49,21 +49,21 @@
 <line x1="222.20000000000002" y1="580" x2="222.20000000000002" y2="701" stroke="#7135AA"/>
 <text x="325.1" y="583" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#D8B4FE">Most Used Languages</text>
 <circle cx="325.1" cy="623" r="26" fill="none" stroke="#7135AA" stroke-width="9"/>
-<circle cx="325.1" cy="623" r="26" fill="none" stroke="#E34F26" stroke-width="9" stroke-dasharray="162.65710009884077 163.36281798666926" stroke-dashoffset="0" transform="rotate(-90 325.1 623)"/>
-<circle cx="325.1" cy="623" r="26" fill="none" stroke="#3776AB" stroke-width="9" stroke-dasharray="0.5252253303997699 163.36281798666926" stroke-dashoffset="-162.65710009884077" transform="rotate(-90 325.1 623)"/>
-<circle cx="325.1" cy="623" r="26" fill="none" stroke="#89E051" stroke-width="9" stroke-dasharray="0.09327928617908314 163.36281798666926" stroke-dashoffset="-163.18232542924054" transform="rotate(-90 325.1 623)"/>
-<circle cx="325.1" cy="623" r="26" fill="none" stroke="#A1A1AA" stroke-width="9" stroke-dasharray="0.08721327124964583 163.36281798666926" stroke-dashoffset="-163.27560471541963" transform="rotate(-90 325.1 623)"/>
-<text x="325.1" y="627" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#F5F3FF">99.6%</text>
+<circle cx="325.1" cy="623" r="26" fill="none" stroke="#E34F26" stroke-width="9" stroke-dasharray="162.90346324082924 163.36281798666926" stroke-dashoffset="0" transform="rotate(-90 325.1 623)"/>
+<circle cx="325.1" cy="623" r="26" fill="none" stroke="#3776AB" stroke-width="9" stroke-dasharray="0.3418713799318627 163.36281798666926" stroke-dashoffset="-162.90346324082924" transform="rotate(-90 325.1 623)"/>
+<circle cx="325.1" cy="623" r="26" fill="none" stroke="#89E051" stroke-width="9" stroke-dasharray="0.060715880288618025 163.36281798666926" stroke-dashoffset="-163.2453346207611" transform="rotate(-90 325.1 623)"/>
+<circle cx="325.1" cy="623" r="26" fill="none" stroke="#A1A1AA" stroke-width="9" stroke-dasharray="0.05676748561954224 163.36281798666926" stroke-dashoffset="-163.30605050104973" transform="rotate(-90 325.1 623)"/>
+<text x="325.1" y="627" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#F5F3FF">99.7%</text>
 <circle cx="235.20000000000002" cy="661" r="3" fill="#E34F26"/>
 <text x="243.20000000000002" y="664" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" fill="#D1D5DB">HTML</text>
-<text x="416" y="664" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="end" fill="#F5F3FF">99.6%</text>
+<text x="416" y="664" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="end" fill="#F5F3FF">99.7%</text>
 <circle cx="235.20000000000002" cy="673" r="3" fill="#3776AB"/>
 <text x="243.20000000000002" y="676" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" fill="#D1D5DB">Python</text>
-<text x="416" y="676" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="end" fill="#F5F3FF">0.3%</text>
+<text x="416" y="676" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="end" fill="#F5F3FF">0.2%</text>
 <circle cx="235.20000000000002" cy="685" r="3" fill="#89E051"/>
 <text x="243.20000000000002" y="688" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" fill="#D1D5DB">Shell</text>
-<text x="416" y="688" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="end" fill="#F5F3FF">0.1%</text>
+<text x="416" y="688" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="end" fill="#F5F3FF">0.0%</text>
 <circle cx="235.20000000000002" cy="697" r="3" fill="#A1A1AA"/>
 <text x="243.20000000000002" y="700" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" fill="#D1D5DB">Others</text>
-<text x="416" y="700" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="end" fill="#F5F3FF">0.1%</text>
+<text x="416" y="700" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="end" fill="#F5F3FF">0.0%</text>
 </svg>

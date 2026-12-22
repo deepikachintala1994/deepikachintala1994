@@ -14,26 +14,26 @@
   "languages": [
     {
       "name": "HTML",
-      "bytes": 1421168,
-      "percentage": 99.6,
+      "bytes": 2186682,
+      "percentage": 99.7,
       "color": "#E34F26"
     },
     {
       "name": "Python",
       "bytes": 4589,
-      "percentage": 0.3,
+      "percentage": 0.2,
       "color": "#3776AB"
     },
     {
       "name": "Shell",
       "bytes": 815,
-      "percentage": 0.1,
+      "percentage": 0.0,
       "color": "#89E051"
     },
     {
       "name": "Others",
       "bytes": 762,
-      "percentage": 0.1,
+      "percentage": 0.0,
       "color": "#A1A1AA"
     }
   ],
@@ -5283,5 +5283,5 @@
     "languages": "success",
     "contributions": "success"
   },
-  "last_updated": "2026-12-22T19:07:30.946599+00:00"
+  "last_updated": "2026-12-22T23:03:24.136923+00:00"
 }

@@ -44,20 +44,6 @@
     "total": 115,
     "days": [
       {
-        "date": "2025-12-26",
-        "weekday": 5,
-        "count": 0,
-        "level": "NONE",
-        "color": "#211333"
-      },
-      {
-        "date": "2025-12-27",
-        "weekday": 6,
-        "count": 0,
-        "level": "NONE",
-        "color": "#211333"
-      },
-      {
         "date": "2025-12-28",
         "weekday": 0,
         "count": 0,
@@ -2604,25 +2590,16 @@
         "count": 0,
         "level": "NONE",
         "color": "#211333"
+      },
+      {
+        "date": "2026-12-27",
+        "weekday": 0,
+        "count": 0,
+        "level": "NONE",
+        "color": "#211333"
       }
     ],
     "weeks": [
-      [
-        {
-          "date": "2025-12-26",
-          "weekday": 5,
-          "count": 0,
-          "level": "NONE",
-          "color": "#211333"
-        },
-        {
-          "date": "2025-12-27",
-          "weekday": 6,
-          "count": 0,
-          "level": "NONE",
-          "color": "#211333"
-        }
-      ],
       [
         {
           "date": "2025-12-28",
@@ -5274,6 +5251,15 @@
           "level": "NONE",
           "color": "#211333"
         }
+      ],
+      [
+        {
+          "date": "2026-12-27",
+          "weekday": 0,
+          "count": 0,
+          "level": "NONE",
+          "color": "#211333"
+        }
       ]
     ],
     "period_days": 365
@@ -5283,5 +5269,5 @@
     "languages": "success",
     "contributions": "success"
   },
-  "last_updated": "2026-12-26T05:50:11.709632+00:00"
+  "last_updated": "2026-12-27T05:41:04.978561+00:00"
 }
